@@ -1,1288 +1,685 @@
+% !TeX program = pdflatex
+% Standalone source. Compile twice with pdfLaTeX or use latexmk -pdf.
 \documentclass[11pt,a4paper]{article}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
-\usepackage{lmodern,amsmath,amssymb,mathtools,mathrsfs,bm,booktabs,microtype}
-\usepackage[left=27mm,right=27mm,top=26mm,bottom=27mm,headheight=16pt,footskip=33pt]{geometry}
-\usepackage{fancyhdr,xcolor,etoolbox,amsthm,array,tabularx}
-\definecolor{ink}{HTML}{152A41}
-\definecolor{ocean}{HTML}{116463}
-\definecolor{slate}{HTML}{475C6C}
-\usepackage[unicode=true,bookmarksnumbered=true,colorlinks=true,linkcolor=ink,urlcolor=ocean,citecolor=ocean]{hyperref}
+\usepackage[margin=29mm,top=26mm,bottom=26mm,headheight=15pt,headsep=9mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,amsthm}
+\usepackage{newpxtext,newpxmath}
+\usepackage[final]{microtype}
+\usepackage{xcolor,booktabs,tabularx,array,fancyhdr,titlesec,enumitem,needspace}
+\usepackage[unicode,bookmarksnumbered=true]{hyperref}
 \usepackage{bookmark}
-\usepackage{needspace}
-\raggedbottom
-\clubpenalty=7000
-\widowpenalty=7000
-\displaywidowpenalty=7000
-\newcommand{\NextSection}{\par\bigskip\Needspace{13\baselineskip}}
-\newcommand{\dd}{\mathrm d}
-\newcommand{\tr}{\operatorname{tr}}
-\newcommand{\Tr}{\operatorname{Tr}}
-\newcommand{\bra}[1]{\langle #1|}
-\newcommand{\ket}[1]{|#1\rangle}
-\newcommand{\col}{\hspace{.55em}}
-\newtheorem{theorem}{Theorem}[section]
-\newtheorem{lemma}[theorem]{Lemma}
-\newtheorem{proposition}[theorem]{Proposition}
-\setlength{\emergencystretch}{2.3em}
-\setcounter{tocdepth}{1}
-\setcounter{secnumdepth}{2}
-\numberwithin{equation}{section}
+\definecolor{ink}{HTML}{192E41}
+\definecolor{accent}{HTML}{00675F}
+\definecolor{muted}{HTML}{465965}
+\hypersetup{colorlinks=true,linkcolor=accent,urlcolor=accent,citecolor=accent,pdfdisplaydoctitle=true}
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[L]{\small\color{slate}\BookRunning}
-\fancyhead[R]{\small\color{ocean}\nouppercase{\leftmark}}
-\fancyfoot[L]{\footnotesize\color{slate}York Quantum Geometry Project}
-\fancyfoot[R]{\small\color{ink}\thepage}
+\fancyhead[L]{\small\sffamily\color{muted}\running}
+\fancyhead[R]{\footnotesize\sffamily\color{accent}SAQG\enspace/\enspace V7}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted}Framework paper\enspace\textperiodcentered\enspace 27 December 2026}
+\fancyfoot[R]{\sffamily\bfseries\color{ink}\thepage}
 \renewcommand{\headrulewidth}{.3pt}
-\renewcommand{\sectionmark}[1]{\markboth{Section \thesection}{}}
-\makeatletter
-\patchcmd{\l@section}{1.5em}{2em}{}{}
-\makeatother
-\newcommand{\BookPart}[2]{\clearpage\part{#1}\markboth{Part \thepart}{}\noindent\textit{#2}\par\medskip}
-\newcommand{\BookStart}{%
-\thispagestyle{empty}
-\noindent{\small\sffamily\bfseries\color{ocean}SHARED-AREA QUANTUM GRAVITY\hfill\BookKind\par}
-\vspace{3pt}\noindent{\color{ocean}\rule{\linewidth}{1.15pt}}\par
-\vspace{20pt}
-{\raggedright\color{ink}\fontsize{25}{29}\selectfont\bfseries\BookTitle\par}
-\vspace{9pt}
-{\raggedright\large\color{slate}\BookSubtitle\par}
-\vspace{17pt}
-\noindent\textsc{York Quantum Geometry Project}\hfill{\small 20 December 2026}\par
-\noindent{\small\color{slate}Sixth edition, revised\quad$\cdot$\quad Working paper for review}\par
-\vspace{14pt}\noindent{\color{slate}\rule{\linewidth}{.4pt}}\par
-\medskip\noindent{\small\sffamily\bfseries\color{ocean}ABSTRACT}\par\smallskip}
-\newcommand{\BookTitle}{Shared-area quantum gravity}
-\newcommand{\BookSubtitle}{From the quantum dynamics of a junction to a four-dimensional gravitational field}
-\newcommand{\BookRunning}{Shared-area quantum gravity}
-\newcommand{\BookKind}{FRAMEWORK PAPER}
-\hypersetup{pdftitle={Shared-area quantum gravity},pdfauthor={York Quantum Geometry Project},pdfsubject={Shared-Area Quantum Gravity, revised sixth edition}}
-\hypersetup{bookmarksdepth=2}
+\fancypagestyle{opening}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\titleformat{\section}{\large\bfseries\color{ink}}{\textcolor{accent}{\thesection}}{.75em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{ink}}{\textcolor{accent}{\thesubsection}}{.7em}{}
+\titlespacing*{\section}{0pt}{2.25ex plus .6ex minus .3ex}{.75ex}
+\titlespacing*{\subsection}{0pt}{1.9ex plus .5ex minus .2ex}{.5ex}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{.18em plus .06em}
+\setlength{\emergencystretch}{1.4em}
+\setlist{itemsep=.25em,topsep=.4em,leftmargin=1.6em}
+\allowdisplaybreaks[1]
+\widowpenalty=10000 \clubpenalty=10000
+\raggedbottom
+\newcommand{\opening}[3]{%
+\thispagestyle{opening}
+\noindent{\sffamily\bfseries\footnotesize\color{accent}\textls[88]{SHARED-AREA QUANTUM GRAVITY}\hfill \textls[72]{#1}}\par\vspace{4mm}
+\noindent{\color{accent}\rule{\linewidth}{1pt}}\par\vspace{3mm}
+{\raggedright\noindent\color{ink}\fontsize{25}{29}\selectfont\bfseries #2\par}
+\vspace{3mm}\noindent{\sffamily\large\color{muted}#3\par}\vspace{4mm}}
+\newenvironment{summary}{\begingroup\small\setlength{\parindent}{0pt}\noindent\textcolor{accent}{\sffamily\bfseries Abstract}\enspace\ignorespaces}{\par\endgroup\vspace{1.2mm}\noindent{\color{accent}\rule{\linewidth}{.5pt}}\par}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\ee}{\mathrm{e}}
+\newcommand{\T}{\mathsf{T}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Id}{\mathbf{1}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\av}[1]{\left\langle #1\right\rangle}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\calK}{\mathcal K}
+\newcommand{\calJ}{\mathcal J}
+\newcommand{\bq}{\boldsymbol q}
+\newcommand{\bh}{\boldsymbol h}
+\newcommand{\bJ}{\boldsymbol J}
+\newcommand{\bF}{\boldsymbol F}
+\newcommand{\bX}{\boldsymbol X}
+\newcommand{\cof}{\operatorname{cof}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\half}{\tfrac12}
+\newcommand{\eqn}[1]{Eq.~\eqref{#1}}
+\newcommand{\secn}[1]{Sec.~\ref{#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{doi:#1}}}
+\newcommand{\ax}[1]{\href{https://arxiv.org/abs/#1}{\nolinkurl{arXiv:#1}}}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}[proposition]{Lemma}
+\newcommand{\running}{An introduction to shared-area quantum gravity}
+\hypersetup{pdftitle={Shared-area quantum gravity: What a second pulse measures},pdfsubject={An introduction to the V7 framework and its present limits}}
+% ToUnicode for the large operators and delimiters in NewPX.
+\ifdefined\pdfglyphtounicode
+\pdfglyphtounicode{parenleftbig}{0028}
+\pdfglyphtounicode{parenleftBig}{0028}
+\pdfglyphtounicode{parenleftbigg}{0028}
+\pdfglyphtounicode{parenleftBigg}{0028}
+\pdfglyphtounicode{parenrightbig}{0029}
+\pdfglyphtounicode{parenrightBig}{0029}
+\pdfglyphtounicode{parenrightbigg}{0029}
+\pdfglyphtounicode{parenrightBigg}{0029}
+\pdfglyphtounicode{bracketleftbig}{005B}
+\pdfglyphtounicode{bracketleftBig}{005B}
+\pdfglyphtounicode{bracketleftbigg}{005B}
+\pdfglyphtounicode{bracketleftBigg}{005B}
+\pdfglyphtounicode{bracketrightbig}{005D}
+\pdfglyphtounicode{bracketrightBig}{005D}
+\pdfglyphtounicode{bracketrightbigg}{005D}
+\pdfglyphtounicode{bracketrightBigg}{005D}
+\pdfglyphtounicode{floorleftbig}{230A}
+\pdfglyphtounicode{floorleftBig}{230A}
+\pdfglyphtounicode{floorleftbigg}{230A}
+\pdfglyphtounicode{floorleftBigg}{230A}
+\pdfglyphtounicode{floorrightbig}{230B}
+\pdfglyphtounicode{floorrightBig}{230B}
+\pdfglyphtounicode{floorrightbigg}{230B}
+\pdfglyphtounicode{floorrightBigg}{230B}
+\pdfglyphtounicode{ceilingleftbig}{2308}
+\pdfglyphtounicode{ceilingleftBig}{2308}
+\pdfglyphtounicode{ceilingleftbigg}{2308}
+\pdfglyphtounicode{ceilingleftBigg}{2308}
+\pdfglyphtounicode{ceilingrightbig}{2309}
+\pdfglyphtounicode{ceilingrightBig}{2309}
+\pdfglyphtounicode{ceilingrightbigg}{2309}
+\pdfglyphtounicode{ceilingrightBigg}{2309}
+\pdfglyphtounicode{braceleftbig}{007B}
+\pdfglyphtounicode{braceleftBig}{007B}
+\pdfglyphtounicode{braceleftbigg}{007B}
+\pdfglyphtounicode{braceleftBigg}{007B}
+\pdfglyphtounicode{bracerightbig}{007D}
+\pdfglyphtounicode{bracerightBig}{007D}
+\pdfglyphtounicode{bracerightbigg}{007D}
+\pdfglyphtounicode{bracerightBigg}{007D}
+\pdfglyphtounicode{angbracketleftbig}{27E8}
+\pdfglyphtounicode{angbracketleftBig}{27E8}
+\pdfglyphtounicode{angbracketleftbigg}{27E8}
+\pdfglyphtounicode{angbracketleftBigg}{27E8}
+\pdfglyphtounicode{angbracketrightbig}{27E9}
+\pdfglyphtounicode{angbracketrightBig}{27E9}
+\pdfglyphtounicode{angbracketrightbigg}{27E9}
+\pdfglyphtounicode{angbracketrightBigg}{27E9}
+\pdfglyphtounicode{slashbig}{002F}
+\pdfglyphtounicode{slashBig}{002F}
+\pdfglyphtounicode{slashbigg}{002F}
+\pdfglyphtounicode{slashBigg}{002F}
+\pdfglyphtounicode{backslashbig}{005C}
+\pdfglyphtounicode{backslashBig}{005C}
+\pdfglyphtounicode{backslashbigg}{005C}
+\pdfglyphtounicode{backslashBigg}{005C}
+\pdfglyphtounicode{radicalbig}{221A}
+\pdfglyphtounicode{radicalBig}{221A}
+\pdfglyphtounicode{radicalbigg}{221A}
+\pdfglyphtounicode{radicalBigg}{221A}
+\pdfglyphtounicode{summationtext}{2211}
+\pdfglyphtounicode{summationdisplay}{2211}
+\pdfglyphtounicode{summationtext.1}{2211}
+\pdfglyphtounicode{summationdisplay.1}{2211}
+\pdfglyphtounicode{producttext}{220F}
+\pdfglyphtounicode{productdisplay}{220F}
+\pdfglyphtounicode{producttext.1}{220F}
+\pdfglyphtounicode{productdisplay.1}{220F}
+\pdfglyphtounicode{integraltext}{222B}
+\pdfglyphtounicode{integraldisplay}{222B}
+\pdfglyphtounicode{integraltext.1}{222B}
+\pdfglyphtounicode{integraldisplay.1}{222B}
+\pdfglyphtounicode{contintegraltext}{222E}
+\pdfglyphtounicode{contintegraldisplay}{222E}
+\pdfglyphtounicode{contintegraltext.1}{222E}
+\pdfglyphtounicode{contintegraldisplay.1}{222E}
+\pdfglyphtounicode{circleplustext}{2295}
+\pdfglyphtounicode{circleplusdisplay}{2295}
+\pdfglyphtounicode{circleplustext.1}{2295}
+\pdfglyphtounicode{circleplusdisplay.1}{2295}
+\pdfglyphtounicode{circlemultiplytext}{2297}
+\pdfglyphtounicode{circlemultiplydisplay}{2297}
+\pdfglyphtounicode{circlemultiplytext.1}{2297}
+\pdfglyphtounicode{circlemultiplydisplay.1}{2297}
+\pdfglyphtounicode{circledottext}{2299}
+\pdfglyphtounicode{circledotdisplay}{2299}
+\pdfglyphtounicode{circledottext.1}{2299}
+\pdfglyphtounicode{circledotdisplay.1}{2299}
+\pdfglyphtounicode{uniontext}{22C3}
+\pdfglyphtounicode{uniondisplay}{22C3}
+\pdfglyphtounicode{uniontext.1}{22C3}
+\pdfglyphtounicode{uniondisplay.1}{22C3}
+\pdfglyphtounicode{intersectiontext}{22C2}
+\pdfglyphtounicode{intersectiondisplay}{22C2}
+\pdfglyphtounicode{intersectiontext.1}{22C2}
+\pdfglyphtounicode{intersectiondisplay.1}{22C2}
+\pdfglyphtounicode{unionmultitext}{228E}
+\pdfglyphtounicode{unionmultidisplay}{228E}
+\pdfglyphtounicode{unionmultitext.1}{228E}
+\pdfglyphtounicode{unionmultidisplay.1}{228E}
+\pdfglyphtounicode{logicalandtext}{22C0}
+\pdfglyphtounicode{logicalanddisplay}{22C0}
+\pdfglyphtounicode{logicalandtext.1}{22C0}
+\pdfglyphtounicode{logicalanddisplay.1}{22C0}
+\pdfglyphtounicode{logicalortext}{22C1}
+\pdfglyphtounicode{logicalordisplay}{22C1}
+\pdfglyphtounicode{logicalortext.1}{22C1}
+\pdfglyphtounicode{logicalordisplay.1}{22C1}
+\pdfglyphtounicode{coproducttext}{2210}
+\pdfglyphtounicode{coproductdisplay}{2210}
+\pdfglyphtounicode{coproducttext.1}{2210}
+\pdfglyphtounicode{coproductdisplay.1}{2210}
+\pdfglyphtounicode{unionsqtext}{2A06}
+\pdfglyphtounicode{unionsqdisplay}{2A06}
+\pdfglyphtounicode{unionsqtext.1}{2A06}
+\pdfglyphtounicode{unionsqdisplay.1}{2A06}
+\pdfglyphtounicode{barex}{007C}
+\pdfglyphtounicode{bardblex}{2225}
+\pdfglyphtounicode{hatwide}{005E}
+\pdfglyphtounicode{hatwider}{005E}
+\pdfglyphtounicode{hatwidest}{005E}
+\pdfglyphtounicode{tildewide}{007E}
+\pdfglyphtounicode{tildewider}{007E}
+\pdfglyphtounicode{tildewidest}{007E}
+\fi
 \begin{document}
-\BookStart
-\noindent
-In shared-area quantum gravity two oriented ends meet in a
-quantum state. Their overlap generates an exact unitary
-evolution of shape at finite coupling. We follow the work
-stored in the junction into the normal momentum of a
-spacetime face. In a specified gapped ground
-state, a reciprocal force on the same body reproduces this
-momentum scale in the shear response. On regular patches a
-normal phase and independent metric variations give
-four-dimensional gravity to two derivatives. We quantize one
-surviving shape of a finite complex and obtain a two-source
-phase. A separate pair-production experiment distinguishes
-three interactions with identical low-energy strength.
+\opening{V7\enspace / \enspace FRAMEWORK PAPER}{Shared-area quantum gravity}{What a second pulse measures}
+\begin{summary}
+A surface crossed by a pulse of light can return to its original shape and still affect a second pulse. Shared-area quantum gravity asks what the two sides of the surface must remember. In a joint quantum state, relative displacements carry momentum and oriented areas can determine a spatial metric. A change in the number of Gaussian samples measures a signed response with the gravitational kinetic ratio. We propose that the corresponding dilation include the recoil of the measuring frame. In a reduced system of light and shear, the transverse area then serves as a clock. The theory predicts an extra restoring force and admits arbitrarily high photon occupations at fixed positive opening and receiver charge. Removing the restriction on that charge destroys the lower energy bound. This makes the motion of the reference a concrete question for ultraviolet completion.
+\end{summary}
+
+\section{One face, two observers}
+
+Imagine two laboratories separated by a sheet of freely moving markers. A pulse passes through the sheet. Both laboratories record its arrival time and the distances between the markers. Later every distance returns to its original value. One laboratory has also followed the frame that records the direction of the light. That frame has moved. Can the laboratories now make the same prediction about the next pulse?
+
+Even classically the distances on one time slice leave out the velocities of the markers. Quantum mechanics makes the question more interesting. If the light can travel by two paths, its phase can be shared with the apparatus. An apparatus that ends in distinguishable states for the two paths can destroy the interference seen in the light alone.
+
+Shared-area quantum gravity (SAQG) treats such a meeting as a physical system. The two laboratories see opposite orientations of one face. Both use the same microscopic coordinates in predicting what leaves it. We follow the relative motion that a record of distances can miss. It appears first as a momentum, then as an area swept out by a frame, and finally in the clock that measures a gravitational wave.
+
+Why choose an area? A small spacelike surface in four dimensions has two directions along it and two independent directions normal to it. The tangent directions determine its shape and area. The normal directions form a plane with one time and one space direction. Two observers who agree on the surface can use different time directions in this plane. Their frames are related by a Lorentz boost, a change of velocity described by an angle called the rapidity. In the gravitational action, the area element is conjugate to this relative boost angle under suitable boundary conditions \cite{freidel}. A related area--angle relation occurs at a black-hole horizon \cite{carlip}.
+
+What does \emph{conjugate} mean here? Momentum tells us how a quantum phase changes when a position is translated. At a gravitational corner the response of the phase to a small change of rapidity measures an oriented area in gravitational units. In the usual Einstein normalization the magnitude of the corresponding charge for a uniform boost of a face is
+\begin{equation}
+                   Q_{\rm boost}=\frac{A}{8\pi G} .
+ \label{e:boost}
+\end{equation}
+We use \(c=\hbar=1\), so Newton's constant \(G\) has units of area. The sign depends on the orientation of the face.
+
+Equation~\eqref{e:boost} comes from macroscopic gravity. The microscopic question is whether the interaction that moves the two sides of a face can also supply this charge. A count of states on a surface, by itself, gives no law for its motion.
+
+\section{A quantum meeting in a plane}
+
+\subsection{How an area enters a commutator}
+
+Consider two ends of a connection that meet in a plane. Write \(b_+^1,b_+^2\) for displacements of one end along two perpendicular axes, and \(b_-^1,b_-^2\) for displacements of the other. In quantum mechanics the commutator \([A,B]=AB-BA\) tells us whether the order of two operations matters. The model assigns the commutators
+\begin{equation}
+      [b_+^1,b_+^2]=\ii\theta,\qquad
+      [b_-^1,b_-^2]=-\ii\theta,\qquad
+      [b_+^a,b_-^b]=0 ,
+ \label{e:algebra}
+\end{equation}
+where \(\theta>0\) has dimensions of area. Reversing the orientation reverses the sign. On either end the uncertainty relation is \(\Delta b^1\,\Delta b^2\ge\theta/2\). This statement by itself neither gives the spectrum of a macroscopic area operator nor fixes \(\theta\) in terms of \(G\).
+
+What happens when the ends meet? Put
+\begin{equation}
+     C=\frac{b_++b_-}{2},\qquad
+     \Pi=\frac{\epsilon(b_+-b_-)}{\theta},\qquad
+     \epsilon=\begin{pmatrix}0&1\\-1&0\end{pmatrix}.
+ \label{e:canonical}
+\end{equation}
+The two components of C commute by cancellation of the two signs. The two components of \(\Pi\) commute as well. But \([C^1,\Pi_1]=[b_+^1+b_-^1,b_+^2-b_-^2]/(2\theta)=\ii\), and in general \([C^a,\Pi_b]=\ii\delta^a_b\). The meeting therefore has ordinary canonical position and momentum. Its momentum is the relative displacement of the two ends, rotated through a right angle and divided by an area. Identifying the two ends and erasing their difference would remove precisely the quantity that generates motion of the common position.
+
+\subsection{A solvable interaction}
+
+The oriented area spanned by the two endpoint vectors, divided by \(\theta\), defines the dimensionless overlap
+\[
+       L=\frac{b_+^1b_-^2-b_+^2b_-^1}{\theta}
+            =-\half(C\cdot\Pi+\Pi\cdot C).
+\]
+The second equality follows from \eqref{e:canonical} with symmetric ordering. The expression on the right is minus the generator of dilations. To see this in familiar terms, write \(\rho=|C|\) and \(u=\log(\rho/\rho_0)\) for an arbitrary reference length \(\rho_0\). At fixed angular momentum the radial probability measure is \(\rho\,\dd\rho\). Absorb its Jacobian into the wavefunction so the new measure is \(\dd u\). The dilation generator becomes \(-\ii\partial_u\).
+
+Choose a positive overlap energy \(H=\lambda L^2\). A meeting of proper duration \(\tau\) evolves each Fourier component of this radial wave by
+\begin{equation}
+           \widetilde\psi(k,\tau)
+                 =\ee^{-\ii\lambda \tau k^2}\widetilde\psi(k,0).
+ \label{e:unitary}
+\end{equation}
+A component labeled \(k\) is a wave in logarithmic radius. Its norm is unchanged at any coupling and duration. A localized wave can spread in the ratio of radii. No expansion in \(\lambda\) was used.
+
+The commutators determine which displacements can be sharp together. The choice of energy determines how the state evolves. A preferred radius would require a binding mechanism, and communication between separated contacts would require a carrier. We consider the shared state first and return to propagation in Section~6.
+
+\section{How neighboring regions share a state}
+
+\subsection{A microscopic description with vectors}
+
+To put many comparisons together, consider a graph whose vertices are local measuring regions and whose edges represent a shared incidence. It can describe a finite set of markers on a smooth surface. One need not assume that a particular graph is the ultimate structure of space.
+
+On an edge let \(v_\alpha\) be a list of \(p\) real two-component quantum coordinates. A simple packet for one side has a center \(\boldsymbol a\) and a positive symmetric matrix \(M\) of determinant one. The matrix describes shear, the change of shape at fixed area. With fixed sample weights \(d_\alpha\) satisfying \(\sum_\alpha d_\alpha^2=2\), choose the normalized amplitude
+\begin{equation}
+ \Psi_{M,\boldsymbol a}(v)=\pi^{-p/2}
+    \exp\!\left[-\half\sum_{\alpha=1}^p
+    (v_\alpha-d_\alpha \boldsymbol a)^\T M^{-1}(v_\alpha-d_\alpha \boldsymbol a)\right].
+ \label{e:read}
+\end{equation}
+The coordinates in this formula are expressed in the units of the local measurement. At \(M=1\) the uncertainty is circular. A diagonal \(M=\operatorname{diag}(\ee^s,\ee^{-s})\) broadens it along one direction and narrows it along the other. A transverse vector potential in a fixed gauge is an example of such a center. Its correct dynamical coupling will require distinguishing a phase from a displacement.
+
+The second side uses the same \(v_\alpha\) in its amplitude, although it can have a different shape \(M'\) and center \(\boldsymbol a'\). Integrating their product over this one list gives the overlap
+\begin{equation}
+ {\cal K}=\frac{\exp[-(\boldsymbol a-\boldsymbol a')^\T B^{-1}(\boldsymbol a-\boldsymbol a')/2]}
+                    {(\det B)^{p/2}},\qquad B=(M+M')/2 .
+ \label{e:overlap}
+\end{equation}
+The inverse matrix \(B^{-1}\) weights the difference between the two centers. Stretching the packet along one axis makes a displacement along that axis harder to distinguish. Thus a change of shape affects an electromagnetic reading even in this elementary comparison.
+
+The plane algebra of Section~2 motivates keeping relative motion. The Gaussian in \eqref{e:read} is a further choice of how a region measures its boundary. Other choices would have to be tested on the same observables.
+
+\subsection{An area that can be computed}
+
+At one vertex combine the lists on its incident edges. For the moment suppress their labels and sum over all entries. The measured common center and the residual tensor are
+\begin{equation}
+ B_0=\sum_\alpha d_\alpha^2,\qquad
+ \bar{\boldsymbol a}=\frac{\sum_\alpha d_\alpha v_\alpha}{B_0},\qquad
+ S=\sum_\alpha(v_\alpha-d_\alpha\bar{\boldsymbol a})(v_\alpha-d_\alpha\bar{\boldsymbol a})^\T.
+\end{equation}
+Take the first components of all the residual vectors to form one long row \(X\), and their second components to form a second row \(Y\). The number
+\begin{equation}
+       {\cal A}=\sqrt{\det S}
+               =\sqrt{|X|^2|Y|^2-(X\cdot Y)^2}
+ \label{e:gram}
+\end{equation}
+is the familiar area of the parallelogram spanned by the two rows. This is one reason to use vector data as the microscopic variables. An area appears as an ordinary composite observable even though no separate area variable was assigned to each sample.
+
+Its role is quantitative. In the packet product the Gaussian in the center integrates to \(2\pi/B_0\). For full-rank \(S\) the remaining preferred shape is \(S/{\cal A}\). If \(s\) is the distance from this shape in the space of positive unit-determinant matrices, then \(\tr(M^{-1}S)/2={\cal A}\cosh s\). With the invariant radial measure \(2\pi\sinh s\,\dd s\), the shape integral is
+\[
+     2\pi\int_0^\infty\ee^{-{\cal A}\cosh s}\sinh s\,\dd s
+              =2\pi\ee^{-{\cal A}}/{\cal A}.
+\]
+The statistical weight of the shared vectors has a definite local area dependence. Conditional on these vectors, \({\cal A}(\cosh s-1)\) has an exponential distribution of mean one. For a large well-resolved sample, the characteristic fluctuation of the inferred shape is consequently of order \({\cal A}^{-1/2}\).
+
+This area describes the fit of a collection of readings to one common shape. The geometric area of a physical face is a further identification. Bringing together two charged samples with different centers can increase the fitted area even if the material face has not grown. A consistent theory has to remember which matter coordinate has been removed from the geometric measurement.
+
+\subsection{A first lesson about changing scale}
+
+Take two lists of readings with weights \(B_1,B_2\), means \(\boldsymbol a_1,\boldsymbol a_2\) and residual matrices \(S_1,S_2\). If we remove one common displacement after combining the lists, direct expansion gives
+\begin{equation}
+ S_{12}=S_1+S_2+
+   \frac{B_1 B_2}{B_1+B_2}(\boldsymbol a_1-\boldsymbol a_2)(\boldsymbol a_1-\boldsymbol a_2)^\T .
+ \label{e:merge}
+\end{equation}
+The last term is the square of a relative vector. It disappears if each set is centered independently and only the two residual matrices are kept. A larger region must therefore distinguish at least the common displacement from the relative one.
+
+Here is a simple example. Let \(S_1=S_2=s\Id\), let both weights be \(B\), and let the means differ by a vector of length \(d\). The squared fitted area is \(4s^2+sBd^2\) for every direction of that vector. Turning the vector by a right angle leaves this area exactly unchanged and exchanges the principal axes of the combined tensor. A subsequent electric measurement along the first axis can tell these two histories apart. The direction is invisible to an area-only observer.
+
+The question of which data a larger region must keep is part of \emph{renormalization}. For the static measurement in \eqref{e:merge} there is an exact answer. The weight, the weighted center and the uncentered second moment, \(B_i,\ B_i\boldsymbol a_i,\ S_i+B_i\boldsymbol a_i\boldsymbol a_i^\T\), simply add. Combining the same samples in two different orders therefore gives the same result. In Section~\ref{sec:combine} we will see why the answer changes once the samples are allowed to evolve.
+
+\section{From areas to the geometry of space}
+
+\subsection{How a metric can be read from faces}
+
+Consider an ordinary small rectangular cell with edge lengths \(l_1,l_2,l_3\). Its three face areas are \(A_1=l_2l_3,\ A_2=l_3l_1,\ A_3=l_1l_2\). They determine its edge lengths. For example \(l_1=\sqrt{A_2A_3/A_1}\). For a skew cell the directions of the faces are needed as well.
+
+Let the columns of \(D\) be the three oriented edges meeting at a corner. The metric \(h=D^\T D\) lists their scalar products. Take the cross product of the second edge with the third, then of the third with the first, and finally of the first with the second. The three resulting vectors point normal to the faces and have lengths equal to their areas. They form the columns of the cofactor matrix \(W=\cof D\). Direct matrix multiplication gives
+\begin{equation}
+           C_A=W^\T W=(\det h)h^{-1},\qquad
+           h=\sqrt{\det C_A}\, C_A^{-1}.
+ \label{e:metric}
+\end{equation}
+In particular a material plane specified by a covector \(u\) has squared area \(u^\T C_Au\) in these units. The volume of the cell is \((\det C_A)^{1/4}\). This reconstruction requires a full-rank cell. Orientation and agreement of the face shapes across a junction are additional data.
+
+How can a quantum array have the same property? Put a real vector on each oriented face, once. Use its negative on the other side. Require the incident vectors to sum to zero at each vertex separately for each sample. This is the closure law obeyed by the outward area normals of an ordinary polyhedron. A circulation around a plaquette changes several vectors together and preserves the law at every vertex it visits.
+
+At a regular cubic registration, take the average of the two equally oriented face readings along each axis, after separating the matter coordinate. Arrange the resulting neutral samples in three rows of a matrix \(E\). With the calibration absorbed into \(E\), the proposed cofactor is \(C_A=EE^\T\).
+ Circulations around two plaquettes that meet at opposite corners at this vertex contribute a term proportional to \(\cos\alpha\,dd^\T\), with \(d=e_i+e_j\) or \(e_i-e_j\) and \(\alpha\) their relative angle. In a construction using six pairs on separate sample planes one obtains
+\[
+     C_A=\Id+\frac{1}{16}\sum_{i<j,\,\pm}
+         \cos\alpha_{ij,\pm}\,(e_i\pm e_j)(e_i\pm e_j)^\T .
+\]
+The difference of the two cosines in each plane fixes the corresponding off-diagonal entry. Their sum contributes equally to the two diagonal entries in that plane. The three sums are independent. All six local metric components can therefore vary near the round configuration, even with each individual face norm fixed. A simultaneous turn of both members of one pair is still available to record a frame.
+
+\subsection{A response that selects a kinetic ratio}
+
+We can test the proposed area reading by changing the number of samples used to measure the same cell. With \(N\) neutral columns put \(Y=\sqrt{N/2}\,E\). Let \(J_{ab}\) generate a linear change of its rows. In a canonical coordinate representation
+\[
+ J_{ab}=\frac12\sum_{\alpha=1}^N
+    \big(Y_{a\alpha}P_{b\alpha}+P_{b\alpha}Y_{a\alpha}\big),
+          \qquad P_{b\alpha}=-\ii\,\partial_{Y_{b\alpha}} .
+\]
+The trace of \(J\) generates a common dilation. The symmetric traceless part shears the cell. To distinguish the trace from the other changes, consider the quadratic operations
+\begin{equation}
+               K_\gamma=\tr(J^2)-\gamma(\tr J)^2 .
+ \label{e:ratio}
+\end{equation}
+The question is whether the ratio of the responses to shear and dilation can stay fixed when the same measurement uses a different number of samples.
+
+For a positive width matrix \(g\), take the normalized packet
+\[
+        v_{N,g}(Y)=\pi^{-3N/4}(\det g)^{N/4}\exp[-\tr(gYY^\T)/2].
+\] We use a bar to denote a matrix element between two such packets divided by their overlap. Choose coordinates in which their two widths are \(1+L\) and \(1-L\). The mean of \(YY^\T\) in this Gaussian product is \(N\Id/2\) and its covariance is \(N(\delta_{ac}\delta_{bd}+\delta_{ad}\delta_{bc})/4\) for entries \(ab,cd\). Contracting the two generators with these moments gives
+\begin{align}
+ 4\overline{K_\gamma}
+  &=(12-6\gamma)N-N^2\big[\tr L^2-\gamma(\tr L)^2\big]\nonumber\\
+  &\quad+N\big[(2\gamma-1)\tr L^2-(\tr L)^2\big].
+\end{align}
+A common ratio for all \(N\) requires the two brackets to be proportional. Thus \(\gamma(2\gamma-1)=1\). The two roots are \(1\) and \(-1/2\). Only the first has the gravitational sign, for which a pure change of volume enters the constraint with the opposite sign to a shear.
+
+The significance of \(\gamma=1\) becomes clear when we change from face variables to edge variables. For a change of the physical edges the cofactor rule gives \(J_{\rm edge}=(\tr J)\Id-J^\T\). Therefore
+\begin{equation}
+       \tr(J_{\rm edge}^2)-\half(\tr J_{\rm edge})^2
+                   =\tr(J^2)-(\tr J)^2 .
+ \label{e:dewittratio}
+\end{equation}
+The left side has the relative coefficient of the kinetic part of the gravitational constraint in three space dimensions. This is a selection within the family \eqref{e:ratio}. It uses the gravitational sign as input. It does not yet give the spatial curvature term or the reason a constraint should vanish on physical states.
+
+\subsection{What a positive overlap measures}
+
+There is an independent way to see the signed combination. Let \(C,C'\) be two possible values of the cofactor \(C_A\), retaining the volume as well as the shape. For \(b>2\) real neutral columns the normalized Gaussian comparison is
+\[
+        G_b(C,C')=\frac{(\det C\det C')^{b/4}}
+                              {\det[(C+C')/2]^{b/2}} .
+\]
+Use this kernel to compare a superposition of different geometries. Integrate with \(\dd C/(\det C)^2\), the volume element unchanged by a common linear change of frame, and divide by the upper spectral value of the positive operator. Call the result \(T_b\). There is an exact relation between four and eight samples,
+\begin{equation}
+        T_8=R^\dagger T_4 R,\qquad
+        R+R^\dagger=\tr(J^2)-(\tr J)^2 .
+ \label{e:count}
+\end{equation}
+Here the affine generator acts on the cofactor coordinate. In flat half-density coordinates, where the square root of the integration weight has been transferred into the wave, \(R\psi=8\det(\partial_C)[(\det C)\psi]\).
+ The symmetric matrix derivative counts each off-diagonal entry with weight \(1/2\). Moving the derivatives onto the Gaussian kernel at the two ends raises its determinant power. In the sum with the adjoint, the third derivatives cancel, leaving the ordered quadratic in \eqref{e:count}. The technical paper gives the normalization and domain.
+
+The two measurements have a concrete meaning. In a common register of Gaussian precisions \(g\), the normalized eight-column amplitude differs from the four-column one by a factor \(\det g\,\det C\). Interference with the original amplitude measures the signed response on the wave transmitted by \(T_4^{1/2}\). Supplying four additional physical columns also requires an apparatus to carry their information about \(g\). The logarithm of the overlap operator, which can generate evolution in a positive transfer model, has a different spectrum.
+
+\section{Why the comparison of clocks matters}
+\subsection{When a change of frame measures curvature}
+
+A laboratory clock records how much time elapses along its path. A spatial slice makes a different choice by grouping events at different places into a single instant. Two observers can group the events differently and still agree on the sequence of encounters. In a generally covariant theory the normal and spatial momentum constraints express this consistency \cite{adm}.
+
+A coordinate system attached to the surface can itself move. Write \(V=(\det C_A)^{1/4}\) and form the inverse area frame \(F=C_A^{-1}E\). Its columns are \(F_c\). The following oriented area, measured in fixed cell units, gives a candidate displacement of the material origin,
+\begin{equation}
+             \boldsymbol\omega=\frac12\sum_c F_c\times\dd F_c .
+ \label{e:areaform}
+\end{equation}
+The cross product is in three spatial directions. This is a particularly simple way for a shape to return while a position changes. Make two increments \(U,W\) to the frame, then apply \(-U,-W\) in that order. Integrating \eqref{e:areaform} along the four straight segments gives
+\[
+                 \Delta X=\sum_c U_c\times W_c .
+\]
+The initial frame and its area are restored. A receiver of momentum \(P\) can still detect the phase \(P\cdot\Delta X\). The two increments can be arbitrarily small, provided they stay within a regular coordinate patch.
+
+For three independent columns \(e=VF\) is a coframe, a set of three one-forms \(e^c\) whose scalar products give the metric. Apply the same construction to changes along neighboring spatial directions. The signed phase with local lapse \(N_L\) becomes
+\begin{equation}
+ S[N_L]=2f\int N_L V^2\omega^i(\partial_iF)\,\dd^3x
+            =-f\int N_L\sum_c e^c\wedge\dd e^c .
+ \label{e:orientation}
+\end{equation}
+The wedge denotes oriented multiplication of differential forms. The coefficient \(f\) is the inverse gravitational coupling. The term involving \(\dd V\) cancels by antisymmetry. In a smooth oriented frame the signed quadratic response to this phase and to \(S[1]\) gives the spatial scalar curvature, including the term from the gradient of \(N_L\). The frame must be allowed to rotate during the measurement. In taking the variation we hold the lapse fixed. If the applied phase itself contains the measured \(1/V\), its variation gives an additional trace impulse. When there are extra sample directions the measured three-plane can also turn inside that space. The technical paper derives the extra curvature of this plane.
+
+It is useful to see how restrictive that assumption is. Denote by \(N_L\) the lapse, the local conversion from coordinate time to proper normal time. Let \(\beta\) be the shift, which describes how the spatial labels drift. Define the extrinsic curvature, in our sign convention, by
+\[
+        K_{ij}=\frac{\dot h_{ij}-({\cal L}_\beta h)_{ij}}{2N_L}.
+\]
+The Lie derivative \({\cal L}_\beta h\) subtracts the change of the recorded metric due to the drift alone. In a smooth regime with compatible faces, the proposed two-derivative return law is
+\begin{equation}
+ S_g=f\int\dd t\,\dd^3x\,N_L\sqrt{\det h}
+       \big[R^{(3)}+K_{ij}K^{ij}-(h^{ij}K_{ij})^2\big],
+ \label{e:action}
+\end{equation}
+where \(R^{(3)}\) is the scalar curvature intrinsic to the slice. The same coefficient multiplies shear and spatial curvature. The relative kinetic sign agrees with \eqref{e:dewittratio} after the Legendre transform. The trace has a negative sign in the constraint. It is not a third freely propagating graviton with a negative energy.
+
+If the lapse, the shift and all independent metric components can be varied, \eqref{e:action} is the Einstein action up to boundary terms. Coupling matter to the same metric gives
+\begin{equation}
+       R_{\mu\nu}-\half g_{\mu\nu}R=\frac1{2f}T_{\mu\nu} .
+ \label{e:einstein}
+\end{equation}
+Agreement with the normal boost calibration requires \(f=1/(16\pi G)\). Thus a proposed microscopic calibration is tested in several ways. The area read by a boost, the inertia of a long-wavelength shear and the gravitational effect of a measured matter energy must all yield the same coupling.
+
+In the slowly moving, weak-field limit, \(g_{00}\simeq-(1+2\Phi)\) and \eqref{e:einstein} gives \(\nabla^2\Phi=4\pi G\rho\). An isolated spherical source then has \(\Phi=-GM/r\) outside the source. The inverse-square force here is conditional on the emergence of \eqref{e:action} with universal coupling. Reproducing that limit by assuming the effective action would not derive the action from \eqref{e:algebra}.
+
+\subsection{Can the strength of gravity be measured inside the model?}
+
+A useful calibration uses a long material guide, a line that carries a specified collection of quantum fields. Let \(J\) be the ground work per unit proper length of one copy and let \(N_g\) copies lie a distance \(R\) from a boost axis. A segment of length \(L\) has energy \(N_gJL\). Its contribution to a boost generator is the first spatial moment of this energy, \(R N_g J L\). The associated cylindrical surface has area \(2\pi R L\). If this population carries the whole boost charge, the ratio determines
+\[
+                 \frac{Q_{\rm boost}}{2A}
+                      =\frac{N_gJ}{4\pi}=f .
+\]
+This supplies a matter experiment to compare with \eqref{e:boost}. A different experiment drives a small shear and measures the power absorbed by pairs of excitations. In one gapped preparation, the low-frequency kinetic coefficient inferred from that absorption agrees with \(N_gJ/(4\pi)\). The equality uses a specified distribution of masses and a specified coupling of strain to them. An additional tension of the support, or an independently applied shear force, could change the comparison.
+
+There is an elementary way to see how the calibration could spread. For a tetrahedral cell, the four outward unit normals \(n_i\) and face areas \(A_i\) satisfy \(\sum_i A_i n_i=0\). Suppose the measured normal charges satisfy \(\sum_i Q_i n_i=0\) as well, with no other frame momentum present. Three independent normals leave just one relation among four vectors. Hence the ratios \(Q_i/A_i\) agree throughout that cell. If two adjoining cells actually measure the same charge and area on their common face, the ratio propagates to the neighboring cell. A missing contribution of the reference would spoil the argument. The calibration thus offers a concrete route to universality, conditional on a physical closure law.
+
+\section{Matter and the two gravitational polarizations}
+
+\subsection{A wave crossing the common surface}
+
+The pulse in the opening experiment needs a carrier between encounters. Electromagnetism gives a concrete example. The shape of the surface affects the propagation of the electric field. The stress of that field in turn acts on the shape. We can follow both effects without first solving the general problem of a moving three-dimensional geometry.
+
+Consider a wave traveling along \(z\) in a region where all readings are independent of the other two spatial coordinates \(y^1,y^2\). Write
+\begin{equation}
+ \dd s^2=\ell^2(-\dd t^2+\dd z^2)
+          +a\,M_{ij}\dd y^i\dd y^j,\qquad
+             \det M=1,\qquad q=2fa .
+ \label{e:row}
+\end{equation}
+Here \(\ell\) converts a longitudinal coordinate separation into a length, \(a\) is transverse area per unit coordinate patch and \(q\) is area in the normalization of the action. The symmetric two-by-two matrix \(M\) has two independent entries at unit determinant. Near a round patch its infinitesimal changes have the form
+\[
+        \delta M=\begin{pmatrix}\chi_+ &\chi_\times\\
+                                     \chi_\times&-\chi_+\end{pmatrix}.
+\]
+The first stretches one direction and squeezes the other. The second does the same along axes turned by \(45^\circ\). Together these give the two gravitational wave polarizations in this symmetry reduction. Reduced gravitational waves have long provided useful quantum models \cite{kuchar,gowdy}.
+
+With transverse electromagnetic potential \(c=(c_1,c_2)\), the local terms in the action are
+\begin{align}
+ {\cal L}_{\rm shape}&=\frac q8\tr\left[
+       (M^{-1}M_t)^2-(M^{-1}M_z)^2\right],\nonumber\\
+ {\cal L}_{\rm em}&=\half\left(c_t^\T M^{-1}c_t-c_z^\T M^{-1}c_z\right).
+ \label{e:wave}
+\end{align}
+The longitudinal area and length equations are still required. Already \eqref{e:wave} shows the reciprocity. The electromagnetic wave obeys \(\partial_t(M^{-1}c_t)-\partial_z(M^{-1}c_z)=0\). Varying the same expression with respect to the two shape components gives the traceless electromagnetic stress acting on the geometry. In a constant background both sectors have the same characteristic wave speed. A microscopic model with the right static energy and a different speed for one of the two waves would fail this test.
+
+\subsection{Why two polarizations survive at long wavelengths}
+
+The wave above has two shape variables from the outset. Can the same pair emerge when all five traceless distortions of a three-dimensional cell are free to move? Consider a neutral array in which adjacent cells use one face vector with opposite signs. The outward fluxes of each cell sum to zero. A shape change costs energy if the three columns of this closed frame cannot follow it.
+
+Let \(Q\) be a small real symmetric traceless strain and \(n\) the unit direction of a long wave. In the comparison of Sec.~65 of the technical paper, closure requires each column displacement to be transverse to \(n\). The closest allowed displacement to \(Q\), in matched units, is \((\Id-nn^\T)Q\). The energy cost that survives the long-wave limit in this direction is proportional to
+\[
+    \norm{Q-(\Id-nn^\T)Q}^2=\norm{Qn}^2 .
+\]
+For \(n=e_3\) it costs energy to tilt the third axis or change its length. Setting \(Qn=0\) leaves \(Q_{11}=-Q_{22}\) and \(Q_{12}=Q_{21}\). These are precisely the two strains of the passing wave. The same argument works in any direction.
+
+In this preparation the two strains have a low-frequency response, while the other three have bounded susceptibility. The latter still exist as quantum degrees of freedom. In smooth Einstein gravity the four first-class constraints leave two propagating configurations from six metric components. Establishing that count in the interacting quantum system requires the constraints as well as the observed wave response.
+
+\subsection{Area as a clock}
+
+The laboratories can agree to compare their records when the transverse area reaches a particular value. On a monotone branch it can label events just as the hands of a clock do. In \eqref{e:row}, write \(X=\log(\ell/\ell_*)+\tfrac14\log(q/q_*)\), with fixed units \(\ell_*,q_*\). The homogeneous gravitational kinetic term is \(-\dot q\,\dot X\). When the remaining Hamiltonian is independent of \(X\), \(p_X=-\dot q=-r\) is conserved. The constraint \(-p_q p_X+H_{\rm waves}=0\) then gives
+\begin{equation}
+                 \ii\partial_q\Psi=H_{\rm waves}(q)\Psi/r,\qquad r>0.
+ \label{e:time}
+\end{equation}
+The rate \(r\) can itself be in a superposition. A load depending on length can change it. A turning point invalidates this choice of clock.
+
+\section{The recoil of the reference}\label{sec:recoil}
+
+\subsection{What fixes a clock reading?}
+
+The first pulse can distinguish two models even when their free waves have the same speed. In the shared Gaussian measurement one can treat both spatial and temporal changes of the vector potential as ordinary displacements. Then the leading change of the photon action under shear can reduce to the free equations of motion. A freely propagating photon loses the expected gravitational response in that implementation. The alternative we retain measures a phase conjugate to a closed electric flux in time and a magnetic circulation around a face in space. Changing the metric now changes the photon frequency. A displacement of the material origin by \(\delta X\) also changes the temporal comparison by \(\delta X\times B\), where \(B\) is the magnetic curl. The measured reference exerts a force.
+
+Suppose one scalar time conversion multiplies the response to the metric for both polarizations and for gravity. With the neutral Gaussian overlap fixed, positivity of the quadratic voltage comparison selects a proper lapse proportional to \(1/V\) within the direct metric coupling studied here. Choose the proportionality constant as the time unit. The electric and magnetic energies then use \(C_A^{-1}\). The corresponding long-wavelength squared speed along a unit coordinate covector \(z\) is
+\[
+             z^\T\frac{C_A}{\det C_A}z.
+\]
+This choice of lapse is conditional on the specified measuring law. It differs from selecting area as the observable that labels successive readings.
+
+\subsection{Why the receiver belongs inside the generator}
+
+Let the material receiver have nonzero momentum in the \(z\) direction, of magnitude \(\rho\) in units of action. Take the two rows \(U\) of \(F\) perpendicular to \(z\). Their area \(A=\sqrt{\det(UU^\T)}\) equals the speed just obtained, by the formula for a two-row minor of \(C_A^{-1}\). With \(L=\log(z^\T h^{-1}z)\) in fixed units,
+\begin{equation}
+             V=\ee^{L/2}/A,\qquad
+             a=\ee^L/A,\qquad Z=\rho A .
+ \label{e:trans}
+\end{equation}
+In the wave geometry of \eqref{e:row}, \(L=-2\log\ell\). The physical transverse area is \(a\). The inverse rows have area \(A\), which sets the speed in the selected coordinate time. Their product is the squared inverse longitudinal length.
+
+A directional comparison can fail if it discards the frame's motion. To make that statement precise, hold the direction of the receiver and omit the two shears that add transverse rows to the last row of \(F\). Use \(m\) real columns and the measurement weight \(A^{(m+1)/2}\ee^{-L}\) at each end, which makes the transverse integration measure flat. The phase \(P\cdot\Delta X\) cannot by itself be the overlap of normalized states when a closed path gives a nonzero displacement. In the minimum-fluctuation realization, two transverse readings \(U,U'\) have overlap magnitude \(\exp[-\rho\norm{U-U'}_{\rm F}^2/4]\), where the squared norm sums all squared entries. The resulting positive comparison selects a family of transverse oscillator waves. With the volume ratio \(V_{\rm out}/V_{\rm in}\), it is bounded at \(m\ge4\) for a length comparison proportional to \(\cosh^{-p}[(L-L')/2]\), \(p>1\). This is a property of that weight and support. It is not a universal minimum number of area quanta.
+
+For the signed dynamics retain \emph{all} the transverse waves, including those missed by this comparison. At fixed receiver momentum the two scale derivatives in the signed operation are \(2p_L^2-2d_U^2\), where \(p_L=-\ii\partial_L\) and \(d_U\) generates \(U\mapsto\ee^{s/2}U\). According to \eqref{e:areaform}, the displacement along the receiver scales by \(\ee^s\). The phase of this displacement is unchanged if \(\rho\) scales by \(\ee^{-s}\). This suggests the central dynamical hypothesis
+\begin{equation}
+       -2d_U^2\quad\longrightarrow\quad
+       -2(d_U-p_\chi)^2,\qquad
+       \chi=\log(\rho/\rho_*),\quad p_\chi=-\ii\partial_\chi .
+ \label{e:joint}
+\end{equation}
+The minus sign inside the square accounts for the recoil. Assigning the joint generator to the gravitational constraint is an additional physical postulate. It assumes no separate inertia for this common dilation.
+
+In the variables \(\sqrt{\rho}\,U\) and \(\chi\), the joint dilation is simply \(-p_\chi\) at fixed scaled rows. Their transverse area is \(Z\). Let \(x=\log a=L+\chi+\log\rho_*-\log Z\) and \(u=\chi\). The chain rule gives \(p_L=p_x\) and \(p_\chi|_{\sqrt\rho U,L}=p_u+p_x\). With \(p_u=-r/2\), the two kinetic squares are
+\[
+               2p_x^2-2(p_x-r/2)^2=2r p_x-r^2/2 .
+\]
+The cancellation leaves a first derivative in the actual area time. It works because the remaining shape generator preserves \(Z\). Replacing \(Z\) by its mean before doing the calculation would lose the operation on the reference.
+
+\subsection{A charged wave and a new force}
+
+Let \(b\) now denote shear and keep \(m\) for the number of columns. Take an ellipse with principal stretches \(\ee^{\pm b/2}\), whose axes rotate along the direction of propagation. Let the voltage rotate with them. Its angular momentum then subtracts from the momentum available to turn the ellipse. This is how the light exerts a torque. Choose the sector with zero internal rotation charge of the transverse sample plane. Keep the gravitational gradient, the two photon amplitudes and a material phase winding along the longitudinal circle to balance their momentum. Denote their combined wave Hamiltonian, including the shear motion, by \(E(q)\). For example, if \(\vartheta\) is the orientation of the ellipse, its angular energy is
+\[
+                 \frac{(p_\vartheta-J_\gamma)^2}{4q\sinh^2 b}.
+\]
+Here \(J_\gamma\) is the angular momentum of the two voltage amplitudes. Even at fixed total momentum \(p_\vartheta\), transferring angular momentum to light changes the energy available to the shear.
+
+The result for the wave \(\Phi_r\) on an expanding branch, with \(\tau=3x/2\), is
+\begin{align}
+    \ii\partial_\tau\Phi_r
+    &=\left[\frac{2q E(q)+{\cal B}_m(b,Z)}{3r}
+                      -\frac r6\right]\Phi_r,\nonumber\\
+     {\cal B}_m(b,Z)&=\frac32-\frac12 Z^2+(m-1)Z\cosh b .
+ \label{e:loaded}
+\end{align}
+The two physical inverse-volume factors in the constraint have been accounted for by writing the original wave as \(V\Phi\). The positive \(r\) and \(Z\) in \eqref{e:loaded} label the reduced evolution. Since \(\dd q/\dd\tau=2q/3\), the wave term in \eqref{e:time} becomes \(2qE(q)/(3r)\). At fixed \(Z\), \(u=2X+\tau/3+\mathrm{constant}\). The identity \(-r\,\dd X=-(r/2)\dd u+(r/6)\dd\tau\) accounts for the offset \(-r/6\) in the generator. The material term \({\cal B}_m\) has a different origin in the motion of the frame.
+
+There are two ways to test this result. At fixed instantaneous shape and \(Z\), the new term has no explicit dependence on area. The shear kinetic scales as \(1/q\) in \(E\), the shear gradient and winding as \(q\), and the photon term has no explicit \(q\) dependence. Differentiating \(qE\) therefore removes the kinetic term and retains the other three contributions. The area pressure therefore has exactly the gradient, electromagnetic and winding contributions required by the wave constraint. At fixed area, the same term gives an extra force on the shear,
+\[
+                  -\frac{(m-1)Z}{3r}\sinh b .
+\]
+For small \(b\) the additional stiffness is \((m-1)Z/(3r)\). At fixed \(A\) and \(r\) it is proportional to the magnitude of the receiver momentum. Agreement on the pressure equation leaves a measurable difference in the subsequent evolution.
+
+For each fixed \(r,Z>0\), nonzero helical wave number and specified angular and winding sectors, the instantaneous generator is bounded below. Its heat trace, the sum of the Boltzmann weights of all levels, is finite at every positive inverse temperature. The shear gradient confines large distortions, and the two photon oscillators can occupy arbitrarily high levels. Across unrestricted \(Z\), however, the negative quadratic in \eqref{e:loaded} wins over the positive linear term on a fixed regular packet. The receiver must have a physical law that determines what charges are accessible and what it costs to change them.
+
+\section{What survives when regions are combined?}\label{sec:combine}
+
+\subsection{Two tests of the same kinetic term}
+
+Return to the vector packet of Section~4. Divide its \(N\) neutral columns into two groups of sizes \(N_1,N_2>1\) and give both the same incident width. The packet factorizes. This defines a map \(I\) from a single common-mark state to the two-group state. For the signed solution of \eqref{e:ratio} let
+\[
+             {\cal L}_N=\frac{K_1-3N/2}{N-1}.
+\]
+The constant removes the coincident-packet value of this insertion. The factor \(N-1\) counts the other columns with which one column can be paired. The Gaussian calculation gives an exact equality,
+\begin{equation}
+        I^\dagger({\cal L}_{N_1}+{\cal L}_{N_2})I={\cal L}_N .
+ \label{e:first}
+\end{equation}
+An infinitesimal measurement of the common response is correctly predicted by the larger region.
+
+Now ask what state the operation produced. Denote the two-group operator in parentheses by \(K_{\rm pair}\). The squared contribution lost by restricting the result to the common packet space is
+\[
+ I^\dagger K_{\rm pair}^2 I-{\cal L}_N^2
+             = I^\dagger K_{\rm pair}(1-II^\dagger)K_{\rm pair}I .
+\]
+It is positive. In the round packet its expectation is exactly
+\begin{equation}
+ \frac92\left(\frac{N_1}{N_1-1}+\frac{N_2}{N_2-1}
+                                  -\frac{N}{N-1}\right).
+ \label{e:second}
+\end{equation}
+This follows by expanding \(K_1-3N/2\) into distinct-column pairs. The five traceless fluctuations have unit weight, while the one trace fluctuation has weight \(-2\). The single-column covariance on these six components is \(1/2\), giving squared weight \((5+4)/4\) per unordered pair before its overall coefficient. Distinct pairs are orthogonal on the centered product state. Subtracting the common-packet squared norm gives \eqref{e:second}.
+
+Even if each group contains very many columns, the missing contribution approaches \(9/2\) in these units. The common shape can be measured ever more precisely while the first operation still excites relative motion. A second operation can detect it. This is a quantitative reason to ask what the larger region remembers.
+
+\subsection{The return of a short pulse}
+
+Consider a second experiment at \emph{fixed} receiver momentum. Prepare the zero-occupation Gaussian packet among the waves transmitted by the positive comparison in Section~\ref{sec:recoil}, before selecting a fixed \(Z\). Apply the phase \(\ee^{\ii kL}\) to the length coordinate, wait a time \(\Delta/k^2\) under the unprojected signed operator with both inverse-volume factors, then undo the phase. Use dimensionless units for that operator. As \(|k|\) becomes large the term \(2p_L^2\) gives a phase \(-2\Delta/V^2\). Terms with a single derivative of \(L\) grow only linearly with the impulse. This limiting comparison assumes a self-adjoint realization agreeing with the interior dynamics.
+
+The two transverse rows of this packet are independent Gaussian vectors of variance \(1/\rho\) per component. Their parallelogram has area \(A\). Its distribution follows by taking the length of the first row and the length of the component of the second perpendicular to it. Thus \(y=\rho A\) is a product of independent chi variables in \(m\) and \(m-1\) dimensions. Its density is \(y^{m-2}\ee^{-y}/\Gamma(m-1)\). At a given \(L\) the amplitude for returning to the original transverse state is
+\begin{equation}
+     \Phi_m(t)=\int_0^\infty
+         \frac{y^{m-2}}{\Gamma(m-1)}
+              \ee^{-y-\ii t y^2}\,\dd y,\qquad
+                  t=2\Delta\,\ee^{-L}/\rho^2 .
+ \label{e:return}
+\end{equation}
+For \(m=4\), \(\av{y^2}=12\) and \(\av{y^4}=360\). Replacing \(y^2\) by its mean would give the correct initial phase and unit return probability. The actual return probability starts at \(1-216t^2+O(t^4)\). The missing part is coherent. Reversing the entire evolution before measuring the final transverse state would restore it. Changing the clock to the moving receiver of \eqref{e:loaded} changes which reading is held fixed and which recoil the impulse has to supply.
+
+\subsection{What the other laboratory can see}
+
+To predict when the second pulse arrives, the receiving laboratory needs to know when the first disturbance crossed each part of the sheet. In the weak-shear limit of \eqref{e:wave} on a nearly constant area, let a normalized component \(\chi\) obey \(\chi_{tt}-\chi_{zz}=-F(t,z)\). On an interval \([a,b]\) the derivative traveling to the right satisfies
+\begin{equation}
+ (\chi_t-\chi_z)(t,b)
+     =(\chi_t-\chi_z)(t-b+a,a)
+                         -\int_a^b F(t+z-b,z)\,\dd z .
+ \label{e:memory}
+\end{equation}
+The field leaving the right edge carries the source evaluated at different times along its path. There is a second, oppositely directed record for the left edge. To join two intervals, delay the upstream record by the crossing time of the downstream region and add its contribution. The result is independent of the location of an artificial intermediate boundary.
+
+A quantum wave also accumulates a phase. This matters even when the displacement later returns to zero. For a linear coupling to a free field the commutator of fields at different times is a scalar. The resulting phase is a sum of products of earlier and later sources weighted by the retarded wave kernel. Grouping several regions therefore requires the time ordering of their contributions. Matching just the total impulse loses it.
+
+For a concrete test, use two separated regions on a periodic row. Each activates an electric field in two orthogonal directions. Reversing one component preserves the scalar energy density but changes the off-diagonal stress. A suitable smooth program makes the direct change of stiffness of the material rods identical as well. Three visits to each region, with signed shear weights \(1,-2,1\), close the leading field displacements when synchronized with the travel period. The negative weight is realized by turning the electric polarization through a right angle.
+
+The final phase still depends on the delay \(u\), separation \(d\) and angle \(\vartheta\) between the two polarization holders. At an isolated right-moving arrival it depends on \(u-d\), in units where the light speed is one, and on \(\cos 2\vartheta\). Its delay and translation derivatives have opposite signs, and the two holders receive opposite angular impulses. All three responses can be measured at one setting. The recoil belongs to the same state that launched and received the waves.
+
+A wave in the support can imitate a spatial force and fail to reproduce its timing. Measuring timing, pressure and angular momentum together distinguishes these mechanisms in the reduced model.
+
+The same distinction applies to a distant receiver. If a signal in a superposition of two paths leaves the body in states \(B_0,B_1\), the interference term accessible in the outgoing radiation carries the factor \(\langle B_1|B_0\rangle\). An observer may read the path perfectly while losing the relative phase. This is why the gravitational recoil of an emitter belongs in a calculation of quantum information recovery.
+
+\section{What happens at short distances?}
+
+Call the spacing between adjacent physical samples the \emph{pitch}. The pitch limits the shortest wavelength that the array can resolve. It does not bound the energy of each oscillator. On a finite row a state can occupy arbitrarily high levels, and an interacting vacuum can apply real pressure to its supports. A microscopic theory with a fundamental area scale still has to specify those levels, their interactions and the relation of its physical clock to their energy.
+
+A theory can be well defined for a fixed apparatus without supplying one consistent description of every way of assembling a larger one. A predictive ultraviolet completion would determine the high-energy states and their physical observables from a finite set of inputs, and recover the macroscopic laws without fitting new parameters at every resolution. That requirement makes the loss of a relative state in \eqref{e:second} a gravitational question.
+
+\subsection{The pressure of unresolved waves}
+
+Return to the two-polarization geometry \eqref{e:row}. Place the system on a unit circle and resolve the two shears and two transverse electric amplitudes through Fourier index \(M_{\rm cut}\), holding their means fixed. With a sine and a cosine at every positive frequency, their free vacuum energy is \(4\pi M_{\rm cut}(M_{\rm cut}+1)\). In a specified nonlinear Fourier measurement the kinetic and gradient corrections contain a logarithm of the resolution. A virtual transition into a shear and two electric quanta cancels the leading static logarithm.
+
+The area may itself be moving. Then the normalization of the shear amplitudes changes, and the frame that measures them moves as well. Comparing Fourier cutoffs \(M_{\rm cut}>n\) produces the coefficient
+\[
+           C_{\rm band}=\frac{1}{2\pi}
+                         \sum_{j=n+1}^{M_{\rm cut}}\frac1j .
+\]
+For a quiet uniform area the kinetic correction can be included in the ruler \(X_*=X+C_{\rm band}/(4q)\) of Section~6. The physical log length between expanding cuts \(q_i<q_f\) receives a term \(+C_{\rm band}(1/q_i-1/q_f)/4\) after both endpoints are included. A real material rod responds both to the change in ruler and to the shear fluctuations. In one isotropic rod law the first-order relative correction to the stiffness is \(3C_{\rm band}/(2q)\). Its dependence on area rules out absorbing it by a single constant adjustment of that stiffness. This calculation and \eqref{e:loaded} describe different controlled reductions of the shared state.
+
+\subsection{Two receivers on adjacent faces}
+
+The decisive test of a local gravitational dynamics involves more than one region. Two descriptions can move neighboring patches of a spatial slice in different orders. Their difference must be the spatial motion and rotation of the very state that was advanced, including its charge and its reference.
+
+At finite pitch the leading test can be passed in a flat background by placing the shear and the electric and magnetic readings on the appropriate edges and plaquettes, and including a coupling between shear momentum and energy current where the lapse changes. At the next operation, two neighboring receivers can act on the same photon momentum and its conjugate coordinate. Their displacements then fail to commute. In a concrete charged example the two independently selected transverse subspaces have no common nonzero state. Keeping both receiver positions records the order and its momentum cost. The joint normal motion that pays this cost remains to be found.
+
+\Needspace{32\baselineskip}\section{What the second pulse tests}
+
+The markers may have returned to their original positions. The first pulse can nevertheless leave a displacement \eqref{e:areaform}, an observable loss of interference \eqref{e:return}, or a force on the moving frame \eqref{e:loaded}. Each test measures a different part of the same physical question. Which variables have to be carried through the comparison?
+
+The commutators explain how a shared encounter can carry momentum. Closed area vectors give a route to the spatial metric. A signed response of those same variables supplies the gravitational kinetic ratio and a phase that measures spatial curvature. Recovering Einstein gravity requires compatible frames, independent metric variations and universal coupling to matter. These are physical requirements on a microscopic realization.
+
+What the detector measures also matters for causality. A local reading of the face cofactor in the neutral array can respond at arbitrarily large distances during a fixed time window. A different comparison of the same closed columns gives a tidal signal with an exponentially suppressed tail beyond the wave front. The distinction is described in Secs.~65 and 77 of the technical paper. A common wave speed alone does not settle what a local receiver can detect.
+
+The common dilation makes a further prediction about light and shear on a dynamical geometry. It also sharpens the ultraviolet question. The charge \(Z\) that permits a well-defined evolution in one sector makes the energy unbounded below if it is freely adjustable. A four-dimensional theory must determine the motion and accessible charges of the receivers as the areas are regrouped. Until it does so with finitely many inputs, the shared-area framework remains a proposal for quantum gravity with testable sectors and an open ultraviolet problem.
 
 \medskip
-\noindent
-The nonlinear extension fails the ultraviolet test. A suppressed
-production probability can coexist with growing elastic
-graviton scattering. Under stated dispersion assumptions an observed
-equal-helicity channel requires opposite-helicity strength
-in a finite energy band. A restricted channel model
-conserves probability but supplies no such crossed contribution. The supported linear response survives.
-\par\vspace{15pt}
-\noindent\textbf{The comparison in the long-guide limit}
-\[
- \underbrace{\frac{MJ}{4\pi}}_{\rm guide}
-   =\underbrace{\frac{q_h}{2A_h}}_{\rm normal\ turn}
-   =\underbrace{K'_{\rm pair}(0)}_{\rm shear}
-   =\underbrace{\frac{T_{kk}}{2R_{kk}}}_{\rm focusing}
-   =F .
-\]
-\noindent
-\(M\) counts copies, \(J\) is the ground work per unit length of
-one copy, and \(q_h\) is conjugate to the boost of a face of
-area \(A_h\). The last ratio uses nonzero, independently normalized
-null stress at the two-derivative order. Each entry tests the same
-coefficient. The four entries are never added.
-\clearpage
-\section{What evolves in shared-area quantum gravity?}
+\noindent\textit{Companion paper.} The technical manuscript \emph{Shared-area quantum gravity. Microscopic degrees of freedom, dynamics and renormalization} gives the full constructions, including their distinct clock and measurement conventions. Both papers build on the York Quantum Geometry Project's earlier studies. The calculations are theoretical and were developed under human direction with substantial assistance from OpenAI Codex.
 
-Shared-area quantum gravity (SAQG) assigns quantum states to
-physical encounters of oriented ribbons. At a shared face, the
-location of the meeting is conjugate to a rotated relative
-displacement of its ends. The face orientation fixes the sign
-of the generator that compares two normal frames. We propose that
-the work of these same encounters supplies the kinetic coefficient
-of the four-dimensional metric. We start with an evolution that can
-be specified before expanding in that coupling.
-
-\subsection{A quantum region with physical ends}
-
-Choose a regular spacelike cut. Specify the intersection curves,
-the compact currents on them, the endpoint shapes, their supporting
-body and the incoming matter and radiation. Join the carried fluxes
-and the occupied ends to a neutral state. An individual end can
-carry charge. At fixed geometry the local proper time of a meeting
-is \(\tau\). A state on the meeting evolves by
-\begin{align}
- i\partial_\tau\ket{\psi}&=H_{\cal J}\ket{\psi},\nonumber\\
- H_{\cal J}&=E_{\rm core}+\sum_{p,q}\lambda_{pq}L_{pq}^2
-              +\sum_c J_c(1-P^{\rm sh}_c\otimes P^{\rm col}_c),\\
- L_{pq}&=\frac{b_p^1b_q^2-b_p^2b_q^1}{\sqrt{\theta_p\theta_q}} .
- \label{short:local}
-\end{align}
-Here and below \(c_{\rm light}=\hbar=1\). The positive couplings
-\(\lambda_{pq}\) and \(J_c\) are respectively overlap and channel
-energies. The projectors test shape and internal charge
-in each available local connection \(c\). Channels which leave
-distinguishable support states must retain those states in the
-outgoing amplitude. For a stationary meeting with self-adjoint \(H_{\cal J}\)
-the transition amplitude is
-\(\langle f|e^{-iH_{\cal J}\Delta\tau}|i\rangle\).
-The duration is the time the two ends actually overlap.
-Propagation between resolved meetings requires a carrier.
-
-There is a simple exact sector. Opposite ends in a common plane
-satisfy \([b_\pm^1,b_\pm^2]=\pm i\theta\), with the two ends
-commuting. For \(\varepsilon_{12}=1\), set
-\[
- C=\tfrac12(b_++b_-),\qquad
- \Pi=\varepsilon(b_+-b_-)/\theta,\qquad
- D=\tfrac12(C\cdot\Pi+\Pi\cdot C).
-\]
-The components of \(C\) commute, \([C^a,\Pi_b]=i\delta^a_b\)
-and the symmetrized result is \(L_{+-}=-D\).
-On a fixed angular sector, writing \(u=\log(|C|/R_0)\)
-and absorbing the radial measure into the state gives
-\(D=-i\partial_u\). For overlap work alone,
-\[
- \widetilde\psi_\tau(k)=e^{-i\lambda_{+-}\tau k^2}
-                               \widetilde\psi_0(k).
-\]
-This nonperturbative evolution transports amplitudes between
-relative shapes and preserves the norm for every packet and
-every coupling on the prescribed geometry. It does not bind a
-preferred radius. A positive energy comparing an area with a partner would
-be a further physical interaction.
-
-\subsection{How a carrier transports the state}
-
-A ribbon embeds by \(Z\) and carries a compact orientation \(U\),
-with \(j=U^{-1}dU\). Give both the same area action
-\[
- S_\Sigma=-T\int\sqrt{-\det\Gamma}\,d^2\sigma
-            +k\,{\rm WZ}[U],\qquad
- \Gamma=Z^*g+\kappa_k\langle j,j\rangle,\qquad
- T\kappa_k=\frac{k}{4\pi}.
-\]
-Here \(T\) is the proper tension, \(k\) the positive integer level
-and \({\rm WZ}\) the oriented Wess--Zumino term. In a spacelike
-foliation put \(W=(Z^i,\xi^A)\) for the spatial embedding and
-compact coordinates, and \({\cal G}=h\oplus\kappa_k m\) for their
-positive metric. The mechanical momentum \(\mathsf P\) includes
-the shift of the compact canonical momentum by the antisymmetric
-potential of the Wess--Zumino term. The future-root generator, with lapse \(N\) and shift \(\beta\), is
-\begin{align}
- H_{\rm line}[N,\beta]
-  &=\int d\sigma\left[N
-     \sqrt{|\mathsf P|_{{\cal G}^{-1}}^2+
-                     T^2|W'|_{\cal G}^2}
-                      -\beta^i\mathsf P_i\right],
- &\mathsf P\cdot W'&=0 .
- \label{short:line}
-\end{align}
-The tangential constraint removes the arbitrary speed of the
-parameter along the ribbon. This Legendre transform is valid at
-finite current on the regular Lorentzian branch. It determines
-the material velocity and stress. The resolved quantum calculation
-uses the fixed-background oscillator representation and the local
-meeting evolution. We have no general quantization of this
-square root together with the nonlinear metric constraints.
-
-\paragraph{Where the quantum geometry enters.}
-The cut also carries shared areas and their conjugate normal
-turns. Their phase specifies which histories interfere. We will
-derive its normalization from an occupied guide, exhibit a
-finite quantum propagator for a surviving shape mode and use the
-same coefficient in a matter experiment. The fixed-contact unitary,
-the exact gapped vacuum calculation and the reduced propagator
-each have a specified domain. Together they give a framework
-whose gravitational continuation can be tested.
-\section{One junction, three readings}
-
-Consider a physical meeting of four arms. Change the stiffness of two
-of them, one at a time or together. A pull on an occupied guide
-measures its ground work per unit proper length \(J\). A small turn
-of an oriented normal frame measures a momentum proportional to area.
-A third experiment drives a shear at a timelike frequency and measures
-which massive pairs appear. These operations need not measure the
-same gravitational strength. A supporting structure can move in
-response to the third experiment while being completely still in
-the first.
-
-We propose a phase with common response at zero frequency and test it
-away from zero. We use \((-+++)\) and normalize a real shear by
-\(h_{12}=h_{21}=h\) so that its interaction is \(hT_{12}\).
-Denote the Euclidean squared wave number by \(z\).
-Let the inverse response of this single polarization be \(K(z)\).
-Thus \(K(z)=Fz+2\gamma z^2+\cdots\) for a gapped material
-sector and \(F=1/(16\pi G_{\rm tensor})\) if the scalar curvature
-has Einstein normalization. The full massless gravitational
-theory need not be analytic at zero.
-
-Our choice is that elementary constituents are confined to a
-material encounter. Only a neutral record can transfer its centre
-between encounters. The record has an internal direction, a
-mass spectrum determined by the same proper gaps as the guide
-and an orientation. A massive body is included in this spectrum.
-At low energy a common spacetime metric describes the propagation
-of the centres. We will specify what it takes for the area
-comparison to generate the field equation of that metric. The
-general, interacting version of this last step is not assumed
-in the spectral calculation.
-
-\subsection{The state whose response we compare}
-
-We now need the state which fixes the tension \(T\) in
-\eqref{short:line}. A finite meeting can transmit a displacement
-through the body holding both ends. A response calculation with
-that body frozen loses physical modes.
-
-Prepare the lowest state of all the massive channels at fixed
-loads, with a common time orientation and no incident massive
-excitations. Distinguish the occupied guides from the neutral
-internal transitions whose centres can move in space. The
-internal coordinate in a transition is not an extra physical
-string stretching across the laboratory. A record will mean a
-distinguishable excitation of this neutral system. Copies in the
-same homogeneous preparation contribute coherently to the
-gravitational action, while orthogonal final states contribute
-inclusively to absorption. The integer \(M\) counts copies of
-the response in one common spacetime.
-
-We first compare the ideal long-guide ground on a regular patch,
-with the load held and no extra curvature term or unmeasured
-tension. We specify separately what happens when the load,
-the circumference or the apparatus can move. These qualifications
-are essential to the normalization.
-\section{The proper mass of a moving support}
-
-\subsection{The loading and the receiving columns}
-
-Let \(H\) be a finite real symmetric positive first-order mass
-operator, \(e\) a unit column where a load is attached. The
-unloaded squared masses are \(m_i^2\), and \(p_i\) is the squared
-projection of \(e\) onto the \(i\)-th mass subspace. Combine repeated
-masses. The active weights add to one. An elementary example is an
-elastic body and a compliant reference holding it. We allow three
-real signed comparison amplitudes \(r_\alpha\). For squared length
-\(c=\sum_\alpha r_\alpha^2\), take
-\[
- {\cal D}=H\otimes\Gamma_0+ee^{\mathsf T}\otimes\sum_\alpha
-             r_\alpha\Gamma_\alpha,\qquad
- \{\Gamma_\alpha,\Gamma_\beta\}=2\delta_{\alpha\beta}.
-\]
-The four \(\Gamma\)'s are real symmetric matrices, for example on
-an octet of internal copies. The sign of an internal mass is
-distinct from the sign of energy. The Hamiltonian of a free
-positive-energy excitation has frequency
-\(\sqrt{\mathbf k^2+{\cal D}^2}\). Each contact has four
-channels, with simultaneous squared loads
-\(c=x,x+a,x+b,x+a+b\), \(x\ge0,\ a,b>0\).
-The orientation and spin content of those channels are
-physical assumptions.
-
-Put
-\[
- T(\lambda)=|e^{\mathsf T}(H+i\sqrt\lambda)^{-1}e|^2,
- \qquad f=T^{-1}.
-\]
-Compressing the determinant of \({\cal D}+i\sqrt\lambda\) to
-the loading column and using the anticommuting axes, the ratio
-of the determinants of \(\lambda+{\cal D}^2\) at load \(c\)
-and zero load is \((1+c T)^8\) per octet. In particular
-the measured support has not been sent to infinite mass.
-For a guide carrying one nonchiral Majorana field in each
-of the first and last channels and one real scalar in each
-of the middle channels the ground energy per copy is
-\begin{align}
- J(x)&=\frac{\mathcal I(x)}{8\pi},\\
- \mathcal I(x)&=\int_0^\infty d\lambda\,
- \log\frac{[1+(x+a)T][1+(x+b)T]}
-           {[1+xT][1+(x+a+b)T]} \nonumber\\
- &=\int_0^a du\int_0^b dv\int_0^\infty
-                  \frac{d\lambda}{[f(\lambda)+x+u+v]^2}.
- \label{conc:ground}
-\end{align}
-For one mode this follows directly by integrating half the
-frequencies of the scalars minus half those of the fermions over
-the axial momentum with measure \(dk/(2\pi)\). At each spectrum
-the Euclidean proper-time measure of the zero-point energy is
-\(-ds/(8\pi s^2)\) for the real scalar. The fermion reverses
-the sign. The mixed logarithm is positive, falls as
-\(ab/\lambda^2\), and includes only states of positive norm.
-It is an absolute work for this specified population on a long
-guide with no uncounted baseline. The fact that the four-channel
-combination is finite cannot exclude an extra rest tension of
-the apparatus.
-
-There is a useful second representation. Define
-\begin{equation}
- w_i=2p_i\sum_j\frac{p_jm_i}{m_i+m_j},\quad
- v_i=\sqrt{w_i},\quad P=vv^{\mathsf T},\quad
- D_c=\operatorname{diag}(m_i^2)+cP .
- \label{conc:w}
-\end{equation}
-Partial fractions give
-\(T(\lambda)=\sum_i w_i/(\lambda+m_i^2)\) and
-\(\sum_i w_i=1\). The resolvent measured on \(v\) is
-\(G_c(\lambda)=v^{\mathsf T}(\lambda+D_c)^{-1}v=1/(f(\lambda)+c)\).
-This is the column that the shear needs to reach. The original
-one instead gives
-\[
- (e^{\mathsf T}\otimes1)(\lambda+{\cal D}^2)^{-1}(e\otimes1)
-     =\frac{\sum_i p_i/(\lambda+m_i^2)}{1+cT(\lambda)}\,\mathbf1 .
-\]
-Strict Cauchy--Schwarz makes the numerator larger than \(T\)
-when more than one mass is visible. Applying the shear blindly
-to the place where the load was mounted spends too much spectral
-weight.
-
-\subsection{What could implement the receiving column?}
-
-Consider two incident legs of different proper frequency.
-Continuity of a shared displacement in coordinates normalized to
-energy flux imposes a ratio of their square-root impedances.
-For a pair \(i,j\) the projection onto that common displacement
-has diagonal weight \(m_i/(m_i+m_j)\) on the leg under test.
-Transmit a unit excitation on the other column with weights \(p_j\)
-and count both reciprocal alternatives. The resulting kinetic
-metric on the sensed displacement is
-\(2\sum_j p_jH/(m_j+H)\).
-In canonical coordinates its loading column has exactly the
-weights \eqref{conc:w}.
-
-This construction can be performed on the signed body itself.
-Write \(E=e\otimes1,\ S=\operatorname{sgn}{\cal D},\
-B=|{\cal D}|\) and \(\varphi(t)=e^{\mathsf T}(H+t)^{-1}e\).
-A sign-preserving reciprocal port has
-\[
- V=[2B\varphi(B)]^{1/2}\frac{E+S E\Gamma_0}{2},\qquad
- V^{\mathsf T}V=1,\qquad
- V^{\mathsf T}(\lambda+{\cal D}^2)^{-1}V=G_c(\lambda)\mathbf1 .
-\]
-To see the origin of the factor, rotate the signed load onto one
-axis. For a positive eigenvalue \(\mu\) of the resulting block
-matrix the lower part of its eigenvector is
-\(\sqrt c(H+\mu)^{-1}e\,e^{\mathsf T}X\), with \(X\) its upper
-part. Consequently
-\(\partial_c\mu^2=2\mu\varphi(\mu)|e^{\mathsf T}X|^2\).
-This is both the squared overlap delivered by the port and the
-residue of \(G_c\). The negative sector has the reflected response.
-The formula is a choice of local comparison on a resolved body.
-An actuator tracking it under a changing load has recoil and
-intermediate states. Its static incidence is not a claim about
-its bandwidth.
-
-\section{Turning the measured energy into gravitational work}
-
-In this sector the value to be tested is
-\begin{equation}
- F_{\rm spec}=\frac{M\mathcal I}{32\pi^2}=\frac{MJ}{4\pi}.
- \label{conc:F}
-\end{equation}
-The energy measurement has determined the last expression.
-Why should it multiply scalar curvature? This requires a second
-physical rule.
-Take the charge of a normal boost. Put a guide of proper length \(\ell\) at constant
-transverse lever \(\rho\), calibrated by the cylinder area
-\(A=2\pi\rho\ell\). A slow boost couples through the lapse to the
-first moment of energy. A uniform proper lapse on this segment
-gives \(K_{\rm g}=\rho H_{\rm guide}\). The stationary ground
-therefore carries a sharp charge \(MJ A/(2\pi)\) for the specified
-populations. At finite length use their actual energy per length,
-which can differ from the mechanical tension. The reaction and
-absolute energy of whatever holds the guide are separate.
-
-The endpoint algebra gives a second way to measure this charge.
-On an outward face choose the area calibration
-\(A_{\rm B}=-a_\perp L_{+-}>0\). Here \(a_\perp\) converts the
-dimensionless overlap in \eqref{short:local} to proper area.
-The generator \(D/2\) dilates \(C\) by \(e^{\beta/2}\)
-and contracts \(\Pi\) by \(e^{-\beta/2}\). If \(\beta\)
-is the measured normal rapidity, the boost charge is
-\[
- q_{\rm B}=D/2=A_{\rm B}/(2a_\perp),\qquad
-            q_{\rm B}/(2A_{\rm B})=1/(4a_\perp).
-\]
-A transparent cut with no other transforming support must match
-this reading to \(MJ/(4\pi)\). The rapidity and area
-calibrations can be tested independently. The match identifies
-one charge. It does not add another oscillator to the face.
-
-To turn the calibration into a gravitational law we make a
-microscopic phase assumption. Use one oriented normal line above
-each spacelike triangle of a length-compatible geometry. A change
-of normal standard of rapidity \(\delta\beta_h\) has signed work
-\(q_h\delta\beta_h\). The line carries a character of the
-normal boost subgroup. On a spatial tetrahedron impose reduction
-at zero additional Lorentz moment. With outward normals \(m_h\)
-this gives \(\sum q_h m_h=0\). Ordinary area closure gives
-\(\sum A_h m_h=0\). Three independent normals imply that all four
-\(q_h/A_h\) agree, and dual identification propagates that value.
-Common frame covariance alone would not impose zero moment.
-A real edge charge changes this argument.
-
-A circuit at a hinge then accumulates the signed rapidity deficit
-\(\varepsilon_h\). Choose the positive history to compare the
-transported standard passively with the received one. With common
-edge lengths the leading action is
-\begin{equation}
- I_{\rm turn}=2F\sum_h A_h\varepsilon_h,\qquad
-       2F=\frac{q_h}{A_h}=\frac{MJ}{2\pi}.
- \label{conc:hinge}
-\end{equation}
-The last equality uses the measured charge of the specimen.
-At fixed \(F\), the Schläfli identity cancels the variations
-of the angles inside a simplex. On smooth, uniformly
-nondegenerate spacelike-hinge refinements the weak metric
-functional is \(F\int\sqrt{-g}R\). In particular its kinetic
-term is \(F[K_{ij}K^{ij}-K^2]\) in proper time per proper volume,
-with the negative trace sign fixed. A finite change of
-the array or an independent material momentum is not a
-coordinate change.
-
-A candidate geometry is the pullback of
-\[
- d\bar s^2=-dT^2+d\mathbf X^2+dw^2-
-             \kappa_{\rm g}\tr(U^{-1}dU)^2
-\]
-with \(w\) a measured half-width and \(U\in SU(3)\). The target
-is thirteen dimensional. This extension of local area and width
-measurements to a common metric is a hypothesis.
-The continuum variations need not be postulated as ten independent
-controls. On the material manifold let \(X\) map into the laboratory
-coordinates, one width and eight compact orientation coordinates.
-For its induced metric the variations have the form
-\(\delta g=2\nabla_{(\mu}\xi_{\nu)}-2B_{\mu\nu}\cdot Y\) with
-nine normal components. On a regular patch let \(C^{\mu\nu}\)
-be the unique annihilator of the second forms up to scale,
-assumed invertible, and work with a density. Put
-\[
- \omega_\mu=-(C^{-1})_{\mu\nu}
-        (\partial_\rho C^{\rho\nu}+\Gamma^\nu_{\rho\sigma}C^{\rho\sigma}).
-\]
-If \((d\omega)_{ab}\ne0\), contract a compact desired metric test
-\(h\) with \(C\), set \(p=(C:h)/(2(d\omega)_{ab})\) and
-\(W^a=(\partial_b+\omega_b)p,\ W^b=-(\partial_a+\omega_a)p\).
-The divergence of \(W\) with this connection is \(C:h/2\).
-Taking \(\xi=C^{-1}W\) leaves the remaining nine components to
-the algebraic normal solve. An independent sliding registration
-is needed to separate an area mark from the same variations.
-The full account gives the construction of such patches, their
-scale limitations and cases where a physical tip motion does no
-work on an incident null source.
-
-Where these operations are admissible, the two-derivative field
-equation reads \(2F G_{\mu\nu}=T_{\mu\nu}\). An independently
-normalized incident stress then gives \(2FR_{kk}=T_{kk}\).
-The ratio \(1/(16\pi F)\) is the tensor Newton coupling.
-A static product with transverse curvature \(K_h\) and conserved
-guide measure \(d\nu_{\rm g}\) instead requires
-\(2F K_h dA=Jd\nu_{\rm g}\). On a sphere one needs \(2M\)
-empty-guide equivalents if there are no other sources.
-The field equation follows from the normal phase and its
-variations. It is not a consequence of two mass sums accidentally
-being equal.
-
-\subsection{A quantum amplitude for a change of geometry}
-
-A normal phase alone would leave open whether a physical metric
-degree of freedom actually evolves. A small complex makes this
-question calculable. Keep the nine lengths of a triangular
-bipyramid fixed. The tip of a cut joins its five vertices.
-At a flat background four infinitesimal translations of that tip
-are gauge. If \(m_i\) denotes the squared length of a tip link,
-a change which survives them is
-\[
- Q_p=\frac1p\left(\sum_{\rm two\ poles}\delta m_i
-                  -\frac23\sum_{\rm equator}\delta m_i\right).
-\]
-The shell vertices have equal coordinate radius and each of
-the two sums of position vectors vanishes. Hence a tip displacement
-drops out. Here \(p>0\) orders the cuts through a fixed family
-of flat embeddings. It is not the proper time of a particle.
-
-Use flat metric \(\bar g_{\rm f}\) with the tilt chosen so all
-tetrahedra are spacelike and the cuts are future ordered. Write
-the tip as \(pT_0\), \(a_0=\bar g_{\rm f}(T_0,T_0)>0\).
-Let \(E,Z_0\) be the mean squared lengths of the equatorial and
-polar position vectors about the origin, respectively, and
-\({\cal V}\) the absolute parallelepiped volume of one face's
-three vectors projected normal to \(T_0\). The quadratic length
-action, after eliminating the link joining the tips and removing
-endpoint phases, is
-\[
- \frac{(Q_y-Q_x)^2}{2\tau(x,y)},\qquad
- \tau(x,y)=\frac{16\sqrt{a_0}\,{\cal V}}{9(2F)}(y-x)f(xy),
- \qquad f(v)=\frac{2E+Z_0+3a_0v}{v(E+a_0v)^2}.
-\]
-The factor \(2F\) comes from the hinge charge in
-\eqref{conc:hinge}. The full paper obtains the sign and the
-mixed second derivative directly from the Lorentzian simplices.
-
-Successive free kernels add their intervals. The raw \(\tau\)
-is not additive. Taking the time subdivision limit of this
-quadratic theory gives a unitary on \(L^2(\mathbb R,dQ)\),
-\[
- {\cal U}_{yx}=\exp[-i{\cal T}(x,y)\widehat P^2/2],
- \qquad
- {\cal T}(x,y)=\frac{16\sqrt{a_0}\,{\cal V}}{9(2F)}
-                    \int_x^y f(p^2)\,dp,\qquad [Q,\widehat P]=i .
-\]
-Indeed the sums of \(\tau\)'s converge as Riemann sums.
-The resulting Fourier phases converge on every packet.
-Changing the tip path laterally can still change this interval
-at fixed spatial resolution. Linear reduction precedes subdivision.
-This is one quantized gravitational mode with a restricted cut law.
-
-For a measurement, give three impulses \(I,-2I,I\) at equally
-spaced values of \({\cal T}\), with spacing \(t_0\). They couple
-to \(Q,Q+t_0\widehat P,Q+2t_0\widehat P\). The three displacements
-cancel and the central commutator leaves phase \(-I^2t_0\).
-If \(I=I_A+I_B\) for two commuting source controls, removing
-the separate phases leaves
-\[
-                    \exp(-2i t_0 I_A I_B).
-\]
-The strength of this two-source effect is fixed by the same
-normal charge. It requires balanced impulses on all five links
-and recovery of the actuator and clock records. Such controls
-are assumptions of the experiment.
-
-\subsection{What a finite ring changes}
-
-On a ring of proper circumference \(\ell\), let \(J_\ell\)
-be the total guide ground energy divided by \(\ell\) and by
-the copy count. The uniform lever reads \(MJ_\ell/(4\pi)\).
-For matched boundary conditions the reciprocal mass kernel also
-gives this value in a spatially uniform, zero-frequency test.
-The mechanical tension is instead
-\[
- {\cal T}_\ell=\partial_\ell(\ell J_\ell),\qquad
- T_{kk}^{\rm line}=J_\ell-{\cal T}_\ell
-                      =-\ell\partial_\ell J_\ell
-\]
-per line for an axial null vector of unit time component.
-This stress is positive in the periodic example. It need not
-vanish in a finite apparatus. A mixed boundary population can
-make the first derivative vanish at a particular circumference.
-Even there the residues at nonzero axial momentum need not agree
-with the uniform inertia.
-
-There is also a finite-frequency cost. In an aligned medium the
-length drive produces real singlet pairs distinct from the
-traceless orientation channel. If \(F\) is already exhausted by
-that channel, adding the length response violates the positive
-spectral bound below. A finite ring must use its actual discrete
-momenta, mount reaction and transmission weights. We do not
-claim that the proposed finite apparatus passes all those tests
-at once.
-
-\section{Which excitations can carry that strength?}
-
-\subsection{The positive budget}
-
-Let \(\rho(s)\) be the clamped positive-frequency shear spectrum.
-Our normalization for a weak timelike drive is
-\(\rho=\sum_f\int d\Phi_f|\langle f|T_{12}|0\rangle|^2\)
-with the conventional invariant phase space. A uniform drive
-\(h=h_0\cos(\sqrt s\,t)\) deposits mean power per volume
-\(\sqrt s\, h_0^2\rho(s)/4\). A freely propagating plane wave
-in flat vacuum has a different invariant.
-
-There is a restriction stronger than convergence of a single
-curvature coefficient. Assume a passive physical shear displacement
-with positive spectral representation of its propagator, positive
-massless residue \(1/F\), and all direct source contacts specified.
-In the absence of additional frequency polynomials its inverse
-can be represented as
-\begin{equation}
- K(z)=f_\infty z+z\int\frac{s\,d\mu(s)}{s+z},\qquad
- d\mu(s)=\frac{\rho(s)\,ds}{2\pi s^2},\qquad
- f_\infty+\int d\mu=F,\quad f_\infty\ge0 .
- \label{conc:budget}
-\end{equation}
-Here the spectral measure is for the inverse with the strain held.
-It differs from the free propagator measure. One way to see both
-the sign and the realizability is to give each internal coordinate
-\(Y_s\) positive quadratic work
-\((z|Y_s|^2+s|Y_s-h|^2)d\mu/2\). Variation at fixed \(h\)
-sets \(Y_s=sh/(s+z)\). The endpoint may also have its own kinetic
-term \(f_\infty z|h|^2/2\). Conversely the reciprocal of a
-Stieltjes propagator is a complete Bernstein function, giving
-this form on the stated hypotheses.
-
-A pointlike population with \(\rho\) growing as \(s^2\) violates
-the last sum even if its local fourth-order divergence has been
-subtracted. Hence our leading law is a replacement of the high-energy
-states. Ordinary free four-dimensional fields with the complete
-original shear matrix elements cannot be additional channels of
-the same law.
-
-\subsection{A coherent contact}
-
-Give a neutral record an internal line with a Dirac field and
-a complex scalar. At each squared load \(c=x+u+v_0\), let
-\(B=D_c^{1/2}\) and take the signed transfer
-\[
- \mathcal M(\epsilon)=e^{i\epsilon A} B e^{i\epsilon A},
-       \qquad AB+BA=P .
-\]
-The Dirac mass connects opposite chiralities. The scalar has
-squared mass \(\mathcal M^\dagger\mathcal M\).
-In the basis of \(B\), with eigenvalues \(\mu_i\),
-\(A_{ij}=P_{ij}/(\mu_i+\mu_j)\).
-At constant strain both spectra are unchanged and the two flat
-vacuum energies cancel. On the same body the two linear insertions
-are \(iP\) and \(i[B,P]\).
-The spin-summed pseudoscalar vertex has squared norm
-\([s-(\mu_i-\mu_j)^2]|P_{ij}|^2\).
-The transition of the paired scalar adds
-\((\mu_i-\mu_j)^2|P_{ij}|^2\).
-The total is \(s|P_{ij}|^2\). An independently immobilized scalar
-would fail this test.
-
-For the absolute gain take an internal triplet, degenerate before
-the comparison. A spatial metric perturbation changes an orthonormal
-triad of spokes of length \(L\) by \(L h_{ij}/2\) after the frame
-rotation has been removed. At their geometrical midpoints take
-\[
-       \epsilon=\frac{\sqrt{ab}\,L}{4}\,
-             \left(h-\tfrac13\tr(h)\mathbf 1\right)
-\]
-acting on the triplet. The two underlying displacements are signed
-square roots of the two alignment works. Their product can be
-read by a closed rectangular translation of conjugate endpoint
-marks. For a single mass the four translations
-\(e^{i\sqrt a Q/m},e^{-i\sqrt b P_0 d},e^{-i\sqrt a Q/m},
-e^{i\sqrt b P_0 d}\) give \(e^{i\sqrt{ab}d/m}\) when
-\([Q,P_0]=i\) and the displacement \(d\) is held. This is a rule
-for the chiral transfer, not an independent scalar curvature term.
-
-For shear \(h_{12}=h_{21}\) the squared trace of the vertex is
-\(abL^2/8\) per unit squared shear. At a density \(M/(\pi L^2)\)
-of active sections the area cancels. The triplet gives a further
-measurement. A dilation \(h_{11}=h_{22}\) with \(h_{33}=0\)
-produces one third as much spectral weight as a shear of equal
-calibrated amplitude. Independent oriented planar spokes would give
-twice as much. This comparison assumes that the internal line is
-not an additional spatial string carrying its own axial \(T_{33}\).
-A real lever implementing the midpoint must include its compliance
-and any other work it does on the geometry.
-
-We take the independently calibrated occupation fractions
-\(u/a,v_0/b\) to be uniform. Two independent spins of sizes \(j_i\) in singlets with their
-respective partners give uniform fractions
-\((r+1/2)/(2j_i+1)\), \(0\le r\le 2j_i\), if one reads the
-symmetrically ordered oscillator actions. Their finite grid
-changes the first thresholds. The continuous law below is
-the ideal preparation. In the
-continuum description one restricts the mass channel of a
-\emph{single} record by those fractions. Counting every possible
-value as a new free field in the vacuum would give a different
-energy. The transition probability is a positive sum over resolved
-outcomes. They must be distinguished from the separate volume
-and tension inventory used in \eqref{conc:ground}.
-
-\subsection{A finite prediction from the moving body}
-
-The two-particle phase space of the line is the inverse square
-root of
-\([s-(\mu_i+\mu_j)^2][s-(\mu_i-\mu_j)^2]\).
-With the vertex just derived, the Euclidean inverse divided by
-\(z\) is
-\begin{align}
- \frac{K_{\rm pair}(z)}{z}
- &=C_M\int_0^a du\int_0^b dv_0
-       \int\frac{d^2k}{\pi}\,
-             G_c(k^2)\,G_c((k+p)^2),\nonumber\\
- &\hspace{12mm} C_M=\frac{M}{32\pi^2},\qquad p^2=z,\quad
-                         c=x+u+v_0 .
- \label{conc:pair}
-\end{align}
-For example, the product of the two resolvents gives a sum
-over ordered pairs of
-\[
- |P_{ij}|^2\int_0^1
- \frac{d\xi}{\xi\mu_i^2+(1-\xi)\mu_j^2+\xi(1-\xi)z}
-\]
-in their common eigenbasis. The cut of this integral has the
-stated phase space. At \(z=0\) the radial integral in
-\eqref{conc:pair} is \(\int_0^\infty G_c(\lambda)^2d\lambda\).
-Consequently \(K'_{\rm pair}(0)=F_{\rm spec}\), including all
-the moving support. Its fourth-order coefficient is
-\begin{equation}
-  2\gamma_{\rm pair}=
-  -C_M\int_0^a du\int_0^b dv_0
-        \int_0^\infty \lambda [G_c'(\lambda)]^2 d\lambda .
- \label{conc:four}
-\end{equation}
-This follows by translating one resolvent and integrating the
-gradient square by parts in the two-dimensional momentum plane.
-The high-frequency spectral weight tends to \(Mab/(8\pi)\).
-At large \(z\) the leading inverse is
-\(Mab\log(z/z_0)/(16\pi^2)\), with the full body fixing the scale in
-the finite part. The integral \eqref{conc:four} is convergent.
-There is no free fourth-order coefficient within this particular
-linear law.
-
-There is an important counting condition. If the measured normal
-turn already supplies \(Fz\), add only the dispersive part
-\[
-             -z^2\int\frac{d\mu(s)}{s+z}
-\]
-of the same records. Equivalently use the positive form
-\eqref{conc:budget} with \(f_\infty=0\).
-Both descriptions give \eqref{conc:pair}. Inserting a second
-full determinant after assigning the total phase to the frame
-would double the inertia. The local term may be held independently
-only if the missing portion remains positive on every admitted
-state. The construction fixes a two-point response under a
-choice of independent channels and source contacts. Interactions
-that generate other contacts or new cuts have to be included.
-
-\subsection{A nonperturbative quantum evolution in one collision sector}
-
-It is possible to retain a continuum of the supported excitations
-in a unitary channel calculation. This is a useful test of what the
-measured spectrum can do without an expansion in the conversion
-strength. Release the measured shear and write
-\[
- \frac1{K_{\rm pair}(z)}=\frac1{Fz}+\frac1F\int\frac{d\nu(t)}{t+z},
- \quad dP(t)=d\mu(t)/F,\quad
- \tau^{-1}=\int\frac{dP(t)}{t},\quad
- \chi=\int\frac{\tau^2}{t^2}dP(t).
-\]
-Here \(d\nu\) denotes the positive massive measure of the released
-displacement in canonical shear units. It differs from \(dP\)
-of the clamped inverse. In this subsection \(\tau\) is a scale
-of squared mass. The state of one centre has a record component
-\(Y(t)\) and two incident components \(G_a(s)\) for graviton
-and scalar pairs. Fix the reference to move with the comparison.
-Let \(v_a\) be its measured overlap with each incoming pair and
-\(\psi=\sum_a\int v_a^*G_a\,ds\). A specific channel law is
-\begin{align}
- \mathfrak n&=\|Y\|_\nu^2+\sum_a\|G_a\|^2-\chi|\psi|^2,\nonumber\\
- \mathfrak m^2&=\int t|Y(t)+\tau\psi/t|^2d\nu(t)
-                              +\sum_a\int s|G_a(s)|^2 ds .
- \label{short:mass}
-\end{align}
-The subtraction counts the moving reference once. For
-\(\chi\sum_a\|v_a\|^2<1\) this norm is positive and equivalent
-to the direct sum norm. The shift in the square is bounded and
-invertible, so the positive mass form is closed. Denote its
-self-adjoint operator in this norm by \(\mathcal M^2\). At
-centre momentum \(\mathbf P\) the quantum evolution for proper
-frame time \(t_{\rm lab}\) is
-\[
- \exp[-i t_{\rm lab}\sqrt{\mathbf P^2+\mathcal M^2}].
-\]
-This model includes arbitrarily many conversions back into
-the incident sector. For example let \(H_{\rm p}(s)=K_{\rm pair}(s)/(Fs)\)
-at spacelike argument. The channel model takes
-\[
- |v_g(s)|^2=\frac{9 H_{\rm p}(s)^2}{960\pi^2F},
- \qquad |v_\phi(s)|^2=\frac{(1-4m_\phi^2/s)_+^{5/2}
-                                      H_{\rm p}(s)^2}{1920\pi^2 F}.
-\] The single common
-combination \(\psi\) makes the rescattering denominator identical
-for both entrances. Thus wherever the graviton probability is
-nonzero the ratio of scalar to graviton conversion is
-\((1-4m_\phi^2/s)_+^{5/2}/18\) for these couplings.
-
-The overlap prescription and the identification of the channels
-as states of one centre are additional hypotheses. This unitary
-does not specify how independent daughter particles become
-accessible at separated positions. Nor does it supply the
-crossed vertices of a dynamical gravitational field. We test
-that stronger claim separately below.
-
-\section{An experiment which distinguishes three microscopic laws}
-
-The shape of \eqref{conc:pair} is not fixed by \(K'(0)\).
-For a real moving body let \(R(\lambda)=1/(f(\lambda)+c)\).
-Two other prescriptions replace its momentum integral by
-\begin{align}
- B_{\rm pole}&=\int_0^1 d\xi \int_0^\infty d\lambda\,
-                 R(\lambda+\xi(1-\xi)z)^2,\\
- B_\nu&=\int_0^1d\xi\int_0^\infty d\lambda\,
-                [f(\lambda)+c+\xi(1-\xi)z]^{-2}.
-\end{align}
-The first shifts every pole in the mass determinant. The second
-propagates a positive interpolation of the static compliance.
-For one visible mass all three give
-\[
- \frac{K(z)}{z}=\frac{M}{4\pi}\int_0^1
-          J(x+\xi(1-\xi)z)\,d\xi .
-\]
-For distinct visible masses the ordering at spacelike transfer is
-\begin{equation}
-        K_{\rm pole}(z)<K_{\rm pair}(z)<K_\nu(z),\qquad z>0.
- \label{conc:order}
-\end{equation}
-Here all three inverses use the same external force convention.
-
-For the first inequality combine the two denominators in
-\eqref{conc:pair}. The function \(f=1/T\) is strictly concave
-for a nondegenerate positive port, by Cauchy--Schwarz on the
-resolvent weights. The weighted mean of the two values of \(f\)
-is bounded above by \(f\) of the mean argument. Translating the
-loop momentum then gives \(B_{\rm pole}\) as a strict lower bound.
-
-For the second inequality the reciprocal of this rational
-Stieltjes function can be written
-\(f(\lambda)=y_0+\lambda+\sum d_j\lambda/(\lambda+b_j)\)
-with \(y_0=f(0)\) and \(d_j,b_j>0\). Introduce positive variables
-\(S_t\) with Laplace transform
-\(\mathbb E e^{-\lambda S_t}=\exp[-t(f(\lambda)-y_0)]\).
-Explicitly \(S_t\) is \(t\) plus exponential jumps with rates
-\(b_j\) and Poisson means \(td_j\). In the two propagators
-take independent \(S_t,S'_u\). After the Gaussian integral the
-common positive weight of the two laws is
-\(dt\,du\,e^{-(t+u)(y_0+c)}d\mathbb P/(S_t+S'_u)\).
-The pair law multiplies it by
-\(\exp[-zS_t S'_u/(S_t+S'_u)]\). The compliance law multiplies
-it by \(\exp[-ztu/(t+u)]\).
-Since \(S_t\ge t\) and \(S'_u\ge u\), the former is smaller
-with positive probability. This proves \eqref{conc:order}.
-
-\subsection{Using only the first open band}
-
-Write \(m(c)\) for the lowest \emph{squared} mass of \(D_c\)
-and \(r(c)=m'(c)\). The lowest squared mass increases with \(c\) and is strictly
-concave in the case of interest. The rank-one formula gives
-\(r=|\langle 1,c|v\rangle|^2\) for the normalized lowest eigenstate \(\ket{1,c}\) and ordinary second-order perturbation
-theory gives \(r'<0\) for a mixing port. Take \(s/4\) just above
-\(m(x)\) but below either first shifted edge, the first unequal
-pair threshold divided by four and \(y_0+x\). The last
-interval exists because \(m(x)<y_0+x\).
-Then \(\rho_\nu=0\), whereas
-\(\rho_{\rm pole}=M s^2(1-4m(x)/s)^{3/2}/(96\pi)\).
-The pair response is
-\[
- \rho_{\rm pair}=\frac{M}{8\pi}\int_{m(x)}^{s/4}
-       \frac{[c(y)-x]r(c(y))}{\sqrt{1-4y/s}}\,dy ,
-\]
-with \(c(y)\) the inverse lower branch.
-A slow physical displacement changes the measured \(m(x)\).
-Hold the fast proper frequency fixed and take the response of
-the same shear channel. With \(v_x=\sqrt{1-4m(x)/s}\) define
-\begin{equation}
-  {\cal P}=-\frac{16\pi}{M s v_x}
-                   \frac{\delta \rho}{\delta m}.
- \label{conc:probe}
-\end{equation}
-The three readings for \(\nu,\ {\rm pair},\ {\rm pole}\) are
-respectively zero,
-\[
-   \int_0^1\frac{du}{2\sqrt{1-u}}\,
-       \frac{r(c(m(x)+du))}{r(x)},\qquad d=s/4-m(x),
-\]
-and one. The middle reading lies strictly between the others.
-The load susceptibility cancels because one uses the measured
-material gap displacement instead of the actuator setting.
-
-As an example choose at the operating point two squared masses
-\(m_0,m_0+\Delta\) with equal dressed weights and take
-\(a=b=\Delta\), \(0<\Delta<2m_0\), \(s=4m_0+\Delta\). Here \(r=1/2\),
-\(r'=-1/(2\Delta)\). In the integral the ratio of slopes is
-\((1-2t)^2/(1-2t+2t^2)\), \(t=u/4\). This gives
-\(3/5<\mathcal P_{\rm pair}<2/3\).
-An alternative measurement varies the squared-mass intercept
-itself. The normalized second difference in the infinitesimal
-limit,
-\[
-       \frac{8\pi v_x}{M r(x)^2}\partial_x^2\rho(s,x),
-\]
-is exactly \(0,1,2\) for the compliance, pair and pole
-laws, respectively, in this example. In general the last
-reading is \(1-[s-4m(x)]r'(x)/(2r(x)^2)\). The limit requires
-a common measured output, a nonzero fast-band interval, and no
-unresolved support threshold in it. Position-dependent proper
-clocks and finite pulse width require a weighted comparison.
-The result does not follow merely from identifying a threshold
-in a different apparatus.
-
-\section{The state of the clock when the material moves}
-
-A held value of the gravitational strength is not automatically
-a stationary state. Consider a normal charge fixed once for a
-whole connected patch. Let \(F_t\) be its stiffness and
-\(F_p(x)\) the positive pair weight at a held load. A necessary
-condition of \eqref{conc:budget} is \(F_t\ge F_p\).
-The derivative of \(F_p\) in \eqref{conc:ground} is strictly
-negative. If the match is exact at an interior point, an
-arbitrarily small fluctuation towards lower squared mass violates
-that inequality. The background can look ideal while admitting
-a negative kinetic direction at high frequency.
-
-A different interaction, used only for this moving-load test,
-shares a fixed squared
-comparison \(2X\) between two interchanged arms. Give the two
-populations equal incidence with \(x_\pm=X(1\pm Z)\).
-At fixed \(X\) the mean tension \(\bar J\) has a unique minimum
-at \(Z=0\). Indeed, the partial fractions of \(T\) give
-\(f'\ge1,\ f''\le0\), with \(f'\to1\). Changing integration
-variable in \eqref{conc:ground} from \(\lambda\) to \(f(\lambda)\)
-and integrating by parts gives
-\[
- J(x)=\frac1{8\pi}\int\frac{d\eta(y)}{y+x},\qquad d\eta\ge0,
-\]
-including the lower endpoint weight and the two station
-integrals. Normalize \(dP=d\eta/[8\pi J(X)(y+X)]\).
-Assume the shear is produced by the bilinear which interchanges
-the two comparison amplitudes. For the real normalized two-arm
-state \((\cos\theta,\sin\theta)\) the overlap with its exchange
-is \(g=\sin2\theta\) and \(Z=\cos2\theta\). Then
-\[
- \frac{\bar J}{J(X)}=\int\frac{dP}{1-r_y^2Z^2},\qquad
- 1-\frac{g^2\bar J}{J(X)}
-    =Z^2\int\frac{1-r_y^2}{1-r_y^2Z^2}\,dP,\qquad
- r_y=\frac{X}{y+X}<1 .
-\]
-The increasing tension is accompanied by a decreasing
-transmission. The unused weight in the second expression is
-a positive local inertia fraction. This coupling changes the
-sum of all transition probabilities. It cannot be obtained by
-discarding the output of a distinguishable arm.
-
-A quantum version uses two oscillators of fixed total number
-\(2j\). Normalize the exchange and imbalance as
-\(X_1=S_1/\sqrt{j(j+1)}\), \(Z=S_3/\sqrt{j(j+1)}\).
-For \(B=\bar J(Z)/J(X)\), the spin Casimir gives
-\[
- B^{1/2}X_1^2 B^{1/2}\le B(1-Z^2)\le1,\qquad
- X_1 B X_1\le1 .
-\]
-Thus the bound holds before averaging over the load.
-A positive exchange work \(\Omega(j-S_1)\) selects coherence.
-With a number of guides proportional to \(j\), a spin-coherent
-trial state bounds the excess ground energy by a constant,
-and positivity of the tension change gives
-\(\langle Z^2\rangle=O(1/j)\). The finite spin still has
-excited outputs. Their frequencies depend on whether the
-comparison follows the instantaneous modes or the dressed
-modes of the entire instrument. Localized supports must be
-weighed. For example, on a static product with zero axial null stress the null
-work of an added massive clamp cannot be absorbed into a source
-with energy equal to tension.
-
-\section{A matter prediction at the measured strength}
-
-Hold the gap fixed during a weak collision on a regular patch.
-We make an explicit choice of matter coupling. A loaded guide
-sweeps the area of \(q+\kappa j\cdot j\), with \(q\) the induced
-two-metric, \(j\) an independent relative current and
-\(J\kappa=k_{\rm c}/(4\pi)\) at the chosen compact level
-\(k_{\rm c}\). Its rest term is the \(J\) already counted.
-The applied stress includes the apparatus holding the load.
-The ideal comparison below requires that the remaining quiet
-stress be balanced point by point and that no unaccounted
-transverse force act. Its pulses test a consequence of the
-two-derivative metric equation, not the existence of that equation.
-Compare two ways to launch pulses in opposite directions on a
-pair of guides. In the split run they are on different guides.
-In the shared run both travel on one guide and its companion stays
-quiet. The rest tensions and incoming stresses are the same.
-
-For a displacement \(Y\) in a commuting direction, subtracting the
-rest work gives the following action on each illuminated guide,
-\[
- I_{\rm exc}=-J\int d^2\sigma\,\sqrt{-q}\,
-                         [\sqrt{1+(\partial Y)^2_q}-1].
-\]
-Work on a uniform screen before edges or caustics arrive. Let \(r\) denote area divided by initial area, and let
-\(u,v\) be null coordinates fixed by the incident clocks. Write
-\(ds^2=-2e^{2\sigma}du\,dv+r\,\gamma_{ij}dy^i dy^j\).
-The quiet density equals \(2F K_\gamma\) at each transverse
-position. For a density \(n_{\rm pair}\) of illuminated pairs,
-write \(Y_u=\sqrt2 e^\sigma p/(1+pq_1)\),
-\(Y_v=\sqrt2 e^\sigma q_1/(1+pq_1)\), with \(|pq_1|<1\). Variation gives the mixed stress
-per unit initial area
-\[
-  \mathcal J_{uv}^{\rm shared}
-    =2n_{\rm pair}J e^{2\sigma}\frac{p^2q_1^2}{1-p^2q_1^2},
-       \qquad \mathcal J_{uv}^{\rm split}=0 .
-\]
-The line force normal to the sheet vanishes because
-\(\Gamma^i{}_{ab}=0\) in this metric. The screen Ricci tensor is
-\((K_\gamma+e^{-2\sigma}r_{uv})\gamma_{ij}\).
-The complete metric equation on the selected branch then gives
-\[
- r_{uv}=\frac{\mathcal J_{uv}}{2F},\qquad
- \sigma_{uv}=-\frac{r_{uv}}{2r}+\frac{r_u r_v}{4r^2}.
-\]
-The null constraints fix the incoming expansions. The mixed equations
-give the following area difference at equal incident energies.
-\begin{equation}
- \Delta r\equiv r_{\rm shared}-r_{\rm split}
-    =\frac{1}{2F}\iint_{\rm past}\mathcal J_{uv}^{\rm shared}\,du\,dv>0.
- \label{short:memory}
-\end{equation}
-After the overlap the difference is constant, even while both areas
-may decrease. In the weak limit denote the incoming delays by
-\(d_A=\int (f')^2du/2\) and \(d_B=\int (g')^2dv/2\) for the
-two incident displacements. Then
-\(\Delta r=(n_{\rm pair}J/F)d_A d_B\) at leading order.
-For a fraction \(\nu\) of pairs illuminated on a round screen this
-is \(\nu d_A d_B/R_0^2\). All inputs can be read before collision.
-
-\subsection{An independent clock after the pulses}
-
-Use the same incoming affine labels and compare neighboring light
-signals on a common labelled cut. The outgoing affine interval
-is \(d\hat u=e^{2\sigma}du\), normalized on its early part.
-Set \(\mathcal D=\log(r_{\rm shared}/r_{\rm split})\) and
-\(\mathcal B=-2(\sigma_{\rm shared}-\sigma_{\rm split})\).
-The mixed equations give
-\[
- \mathcal B=\frac{\mathcal D}{2}+
-        \frac1{4F}\iint_{\rm past}
-               \frac{\mathcal J_{uv}^{\rm shared}}{r_{\rm shared}}
-                                      \,du\,dv .
-\]
-Initially parallel pencils and positive null work keep the area
-nonincreasing along each generator. Every point in the integral
-therefore has area ratio between the shared value on the cut
-and one. For a genuine overlap on a regular cut this implies
-\begin{equation}
- \boxed{\tfrac12(\mathcal D+\Delta r)\leq\mathcal B
-       \leq\tfrac12(\mathcal D+1-e^{-\mathcal D})<\mathcal D.}
- \label{short:clock}
-\end{equation}
-At small amplitude the clock and logarithmic area signals agree.
-Their difference is at least
-\((\mathcal D-1+e^{-\mathcal D})/2\), beginning at
-\(\mathcal D^2/4\). This comparison uses independent light signals. A mark carried by
-the material can change its trajectory.
-
-The bound is conditional on a held coefficient. A moving load
-changes the force through the intrinsic curvature action of the
-line. In particular reversing one incident displacement can
-reverse the resulting load response. A finite ring also changes
-the incoming constraints if its axial null stress has not
-been compensated. Neither effect is included in the ideal
-inequality.
-\section{The nonlinear test with real gravitons}
-
-The mass gap of the support does not give a gap to gravity.
-In particular two real gravitons can have arbitrarily small
-positive invariant mass. We use \(K_{\rm pair}\) as the
-gapped input and allow its spectral weight to change when these
-channels open. Three tests explain the final restriction on
-the construction.
-
-\subsection{What the geometric action leaves out}
-
-Let \(I_0\) be the Einstein action with the measured \(F\) and
-\(E=\delta I_0/\delta g\) its vacuum equation. One way to realize a
-chosen tensor inverse adds a term \(\frac12 E\cdot B\cdot E\)
-to \(I_0\). Write \(H=I_0''\) in the physical subspace and \(V_0\)
-for the Einstein vertex with two external waves satisfying
-\(Hh_i=0\). Differentiation of this same action gives
-\[
- K=H+HBH,\quad V=(1+HB)V_0,\quad
- V^{\mathsf T}K^{-1}V=V_0^{\mathsf T}(H^{-1}+B)V_0 .
-\]
-The additional exchange cancels the new four-wave contact in
-each pairing. On shell the tree amplitude stays Einstein.
-If these were the full quantum effective vertices, their
-cancellation would also remove the discontinuity required by
-real graviton pairs. Even a central angular interval of the
-ordinary two-graviton final state has strictly positive
-probability. A bare action can acquire additional loop vertices.
-The proposed closed prescription has not derived them.
-
-\subsection{A weak production rate does not control elastic scattering}
-
-Consider instead the tested local tidal coupling. It lets a
-massive spin-two excitation couple to two Weyl tensors with two
-additional derivatives. Put \(s\) equal to the incoming squared
-centre-of-mass energy, and let \(dN(y)\) be the positive massive
-part of the \emph{released} shear propagator
-\(K_{\rm pair}^{-1}=1/(Fz)+\int dN(y)/(y+z)\).
-Thus \(dN=d\nu/F\) in the normalization of \eqref{short:mass}.
-A real coupling \(g_y\) enters a mixed matter
-experiment linearly. Put \(H_{\rm p}=K_{\rm pair}/(Fz)\).
-The proposal makes three relative displacements, each carrying
-the unmatched fraction \(1-H_{\rm p}\). It fixes the response
-relative to the Einstein value through
-\[
- 1+\frac{z^3L(z)}3=1-(1-H_{\rm p}(z))^3,\qquad
- L(z)=\int\frac{g_y\,dN(y)}{y+z}.
-\]
-This is a new nonlinear assumption. The shear spectrum alone
-cannot fix the sign of that mixed response. For continuous
-\(n=dN/dy\), \(\pi n(s)g_s=\operatorname{Im} L(-s-i0)\).
-The same vertex occurs twice in elastic
-\(++\to++\) scattering. Its equal-helicity traceless source is
-\(s^3(n_i n_j-\delta_{ij}/3)/(4F)\) for unit incident direction
-\(\mathbf n\). The polarization sum gives \(4P_2/3\) on the
-two traceless directions. With partial-wave normalization
-\(32\pi(2j+1)a_j P_j\) this gives
-\[
- a_2(s)=\frac{s^6}{1920\pi F^2}
-             \int\frac{g_y^2\,dN(y)}{y-s-i0}.
-\]
-The logarithmic high-energy inverse gives
-\(n(s)=O(1/\log^2s)\) and \(g_s=O(\log^2s/s^4)\), hence
-\(\operatorname{Im} a_2=O(\log^2 s/s^2)\) for the smooth
-continuum. The integrated squared coupling
-\(\mathcal G_0=\int g_y^2dN(y)\) is strictly positive for
-a nonzero measurement. The same exchange gives
-\[
-   \operatorname{Re}a_2(s)\sim
-          -\frac{\mathcal G_0 s^5}{1920\pi F^2}.
-\]
-For \(S_2=1+2ia_2\), elastic unitarity requires
-\(|\operatorname{Re}a_2|\le1/2\). This rules out the high-energy
-extrapolation of the vertex. It does not exclude a new
-strong-interaction regime. A probability bound obtained by
-resumming only one angular channel would still have to be
-consistent with its crossed processes.
-
-\subsection{How much opposite helicity does crossing require?}
-
-Assume real analyticity and Bose crossing. With a common infrared
-prescription, remove the known massless exchange and use a
-fixed-transfer dispersion relation for the reduced four-graviton
-amplitude. Divide by the helicity factor
-\(\langle12\rangle^4[34]^4\) in the all-incoming \(--++\)
-convention. At \(s=0\), interchange of \(t,u\) makes the reduced
-function even in \(t\). For squared energy \(\alpha\) write
-\(C_j,D_j\) for the nonnegative absorptive partial coefficients
-of equal and opposite helicity, including multiplicities.
-Use a lower separation \(r>0\) below the massive band.
-The forward derivative yields
-\begin{align}
- \int_r^\infty\frac{d\alpha}{\pi\alpha^6}
- \left[\sum_{j\ {\rm even}} j(j+1)C_j
-       +\sum_{j\ge4}\{j(j+1)-21\}D_j\right]
-   =\mathcal E_r .
- \label{short:null}
-\end{align}
-The equal-helicity derivative is the Legendre factor \(j(j+1)\).
-The crossed Jacobi polynomial contributes \((j-4)(j+5)\)
-and the crossed denominator contributes \(-1\).
-The remainder retains any unresolved infrared cut, pole,
-subtraction or large-contour contribution. A positive spectrum
-after an arbitrary subtraction is not guaranteed.
-
-Only \(D_4\) enters with negative sign. Let
-\[
- A_r=\int_r^\infty\frac{\sum_j(C_j+D_j)}{\pi\alpha^5}\,d\alpha,
- \qquad B_{\rm rec}=\int_{\rm band}
-             \frac{C_2^{\rm rec}}{\pi\alpha^6}\,d\alpha .
-\]
-The latter is the measured positive contribution of distinct
-record final states, with interference into the same state
-already included. For any upper squared energy \(S>r\),
-\begin{equation}
- \boxed{\int_r^S\frac{D_4}{\pi\alpha^6}\,d\alpha
-       \ \geq\ 6B_{\rm rec}-|\mathcal E_r|-\frac{A_r}{S}.}
- \label{short:bound}
-\end{equation}
-Indeed the omitted tail is at most \(A_r/S\).
-If \(A_r\le a_0/M,\ B_{\rm rec}\ge b_0/M\) on a fixed band,
-\(b_0>0\), and \(\mathcal E_r=o(1/M)\), taking
-\(S\ge a_0/(3b_0)\) large enough to contain that band
-requires at least \(3b_0/M-o(1/M)\) of opposite-helicity
-weight below an energy independent of \(M\).
-A single spin-two record cannot carry incident helicity
-difference four. Its subsequent decay cannot change this
-selection rule. Even retaining all directions of one spoke
-with equal gain leaves a positive deficit in \eqref{short:null}.
-The technical paper gives the angular norm calculation.
-If the infrared remainder is itself of the required size it must
-be computed before this argument can be used.
-
-A causal evolution for the centre of a record and a unitary
-conversion probability in one sector both survive. Releasing
-the daughter particles with their prescribed spatial profiles
-requires additional time and dynamics. The same interaction
-has not supplied that release, the crossed angular strength and
-the virtual graviton correction together.
-
-\section{What can be tested}
-
-Three measurements connect the quantum model to gravity. A static
-pull fixes \(J\). The normal charge then sets the scale of the
-two-source phase in the reduced gravitational mode. The same
-\(F=MJ/(4\pi)\) fixes the weak area signal from overlapping
-matter pulses. These predictions use the specified ground state,
-a calibrated and uncharged frame comparison, and a regular
-metric variation. A finite apparatus must also pass the stress
-and recoil tests.
-
-At the same \(F\) the first-band experiment in \eqref{conc:probe}
-distinguishes which part of the support actually moves. The
-reciprocal pair law gives a reading strictly between zero and
-one for a mixing port. This is a stronger discrimination than
-measuring the static strength again.
-
-Exact quantum evolution at a meeting and unitary conversion in
-one sector survive. The tested continuation to a nonlinear
-ultraviolet theory fails. Its elastic growth is already an
-obstruction to that extrapolation. The finite-band requirement
-in \eqref{short:bound} is a separate, conditional constraint on
-any replacement with the same measured production.
-\section*{Sources and scope}
-\addcontentsline{toc}{section}{Sources and scope}
+\Needspace{14\baselineskip}\begin{thebibliography}{9}
 \small
-The technical companion, \emph{The dynamics of shared area},
-derives the supported kernel, the constrained length propagator,
-the comparison of thresholds and the nonlinear tests. The
-following sources identify the principal external ingredients.
-\begin{enumerate}
-\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
-\item V.~P.~Frolov and D.~V.~Fursaev,
-\href{https://arxiv.org/abs/hep-th/9806078}{Black hole entropy in
-induced gravity}. Their use of fields of several spins and a
-two-dimensional reduction motivates comparing spectral weights.
-Here the occupied line fields are independent physical degrees of freedom.
-\item A.~A.~Sheykin and S.~A.~Paston,
-\href{https://arxiv.org/abs/1402.1121}{The approach to gravity as a
-theory of embedded surface}, and S.~A.~Paston and T.~I.~Zaitseva,
-\href{https://arxiv.org/abs/2111.04188}{Nontrivial isometric embeddings
-for flat spaces}. The extra equations and solutions in the
-Regge--Teitelboim approach motivate the explicit test of the metric
-variation.
-\item B.~Dittrich and P.~A.~H\"ohn,
-\href{https://arxiv.org/abs/0912.1817}{Canonical linearized Regge calculus} and
-\href{https://arxiv.org/abs/1108.1974}{Canonical simplicial gravity}.
-We use their analysis of tent moves and of the linearized
-displacement constraints.
-\item J.~F.~Donoghue and T.~Torma,
-\href{https://arxiv.org/abs/hep-th/9901156}{Infrared behavior of
-graviton-graviton scattering}. The elastic tree fixes the
-normalization of the central angular interval.
-\item Z.~Bern, D.~Kosmopoulos and A.~Zhiboedov,
-\href{https://arxiv.org/abs/2103.12728}{Gravitational effective
-field theory islands, low-spin dominance and the four-graviton
-amplitude}. We use their fixed-transfer helicity dispersion
-conventions. The finite-band inequality here keeps a remainder
-for the infrared and contour terms.
-\item M.~Kwa\'snicki and J.~Mucha,
-\href{https://arxiv.org/abs/1707.02475}{Extension technique for
-complete Bernstein functions of the Laplace operator}. We use
-the positive-response representation with the source specified.
-\item York Quantum Geometry Project,
-\href{https://github.com/g3173028019-beep/SAQG/releases/tag/v2026.12.16.5}{Shared-Area Quantum Gravity, fifth edition}.
-The earlier work supplies the determinant ribbon, its endpoint
-quantization, source spectroscopy, curvature comparisons and
-receiver experiments. Here the reciprocal pair kernel replaces
-the unrestricted point-field extrapolation.
-\end{enumerate}
-
-\smallskip
-\noindent The York Quantum Geometry Project prepared this working
-manuscript under human direction with substantial OpenAI Codex
-assistance in derivation, internal review and writing. Independent
-scientific review remains necessary. Earlier formal proofs apply
-only to their stated hypotheses.
+\bibitem{freidel} L.~Freidel, Gravitational energy, local holography and non-equilibrium thermodynamics, \emph{Class.\ Quantum Grav.} \textbf{32}, 055005 (2015). \doi{10.1088/0264-9381/32/5/055005}.
+\bibitem{carlip} S.~Carlip and C.~Teitelboim, The off-shell black hole, \emph{Class.\ Quantum Grav.} \textbf{12}, 1699 (1995). \doi{10.1088/0264-9381/12/7/011}.
+\bibitem{adm} R.~Arnowitt, S.~Deser and C.~W.~Misner, The dynamics of general relativity, in \emph{Gravitation: An Introduction to Current Research}, ed.\ L.~Witten (Wiley, 1962), pp.~227--264. \ax{gr-qc/0405109}.
+\bibitem{kuchar} K.~Kucha\v{r}, Canonical quantization of cylindrical gravitational waves, \emph{Phys.\ Rev.\ D} \textbf{4}, 955 (1971). \doi{10.1103/PhysRevD.4.955}.
+\bibitem{gowdy} A.~Corichi, J.~Cortez and G.~A.~Mena Marug\'an, Quantum Gowdy $T^3$ model: A unitary description, \emph{Phys.\ Rev.\ D} \textbf{73}, 084020 (2006). \doi{10.1103/PhysRevD.73.084020}.
+\end{thebibliography}
 \end{document}

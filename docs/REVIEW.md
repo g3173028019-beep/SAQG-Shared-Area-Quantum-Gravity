@@ -1,6 +1,29 @@
-[SAQG](../README.md) · Sixth edition
+[SAQG](../README.md) · [Seventh edition](https://github.com/g3173028019-beep/SAQG-Shared-Area-Quantum-Gravity/releases/tag/v2026.12.27.7)
 
 # Questions for a technical reader
+
+## Two low-energy polarizations and local signals
+
+Read [§6.2 of the introduction](../papers/overview/manuscript.pdf#page=9) with [§65 of the technical paper](../papers/theory/manuscript.pdf#page=197). Which term in the closed-column comparison gives the longitudinal strains a nonzero cost? In [§65.9](../papers/theory/manuscript.pdf#page=204), check what the two receivers measure and how the registration changes. The tidal bound does not establish a cone for every local operation.
+
+## From a positive step to a signed response
+
+Compare [Eq. (66.8)](../papers/theory/manuscript.pdf#page=208) with [Eq. (67.6)](../papers/theory/manuscript.pdf#page=211). Which measurement determines the sign? Check what is held fixed in the lapse variation and when the measured lapse is inserted.
+
+## The pressure of a moving reference
+
+Track the change of variables in [§72](../papers/theory/manuscript.pdf#page=231) through [§73](../papers/theory/manuscript.pdf#page=235). At fixed positive opening and receiver charge compare the area derivative and the shear derivative. Then release the charge in [§73.6](../papers/theory/manuscript.pdf#page=240). The energy bound on one sector does not extend uniformly across sectors.
+
+## Ultraviolet tests
+
+Check the physical volume and mode count in [§60](../papers/theory/manuscript.pdf#page=179). Compare that calculation with [§§74–76](../papers/theory/manuscript.pdf#page=241) on local commutators, regrouping and the charged vacuum. The two tested instabilities refer to different states. See [§77](../papers/theory/manuscript.pdf#page=261) for assumptions.
+
+---
+
+# Sixth-edition review archive
+
+All section and page references below use the sixth edition.
+
 
 [Six joint Lean results](../formal/v6/checks/JointSix.txt) · [§17 correction](ERRATUM-17.md). In the joint statements, identify which hypotheses supply the reference charge, the registered area and the estimates for variations.
 
@@ -12,19 +35,19 @@ For [the 22 December proofs](../formal/v6/checks/DEC22.md), check where the loca
 
 ## Which parts of the evolution are exact?
 
-[Paper 01, §1](../papers/overview/manuscript.pdf#page=2) gives a stationary contact Hamiltonian. Check the endpoint commutators, radial measure and unitary map. [Paper 02, §12](../papers/theory/manuscript.pdf#page=46) treats a reduced quadratic mode. Which constraints survive a change of cut, and which boundary records must be retained?
+[Paper 01, §1](https://github.com/g3173028019-beep/SAQG-Shared-Area-Quantum-Gravity/blob/f94852871ce3b74c6ad9f12b15a56ff0d4e07a75/papers/overview/manuscript.pdf#page=2) gives a stationary contact Hamiltonian. Check the endpoint commutators, radial measure and unitary map. [Paper 02, §12](https://github.com/g3173028019-beep/SAQG-Shared-Area-Quantum-Gravity/blob/f94852871ce3b74c6ad9f12b15a56ff0d4e07a75/papers/theory/manuscript.pdf#page=46) treats a reduced quadratic mode. Which constraints survive a change of cut, and which boundary records must be retained?
 
 ## Does one normalization survive all four measurements?
 
-Trace the tension of the occupied guide through the [normal charge](../papers/theory/manuscript.pdf#page=21), the [curvature action](../papers/theory/manuscript.pdf#page=26), the [moving support](../papers/theory/manuscript.pdf#page=55) and the [matter stress](../papers/theory/manuscript.pdf#page=84). Identify the first step where an additional stress could change a measured coefficient. On a finite ring keep the derivative of the ground energy with respect to circumference.
+Trace the tension of the occupied guide through the [normal charge](https://github.com/g3173028019-beep/SAQG-Shared-Area-Quantum-Gravity/blob/f94852871ce3b74c6ad9f12b15a56ff0d4e07a75/papers/theory/manuscript.pdf#page=21), the [curvature action](https://github.com/g3173028019-beep/SAQG-Shared-Area-Quantum-Gravity/blob/f94852871ce3b74c6ad9f12b15a56ff0d4e07a75/papers/theory/manuscript.pdf#page=26), the [moving support](https://github.com/g3173028019-beep/SAQG-Shared-Area-Quantum-Gravity/blob/f94852871ce3b74c6ad9f12b15a56ff0d4e07a75/papers/theory/manuscript.pdf#page=55) and the [matter stress](https://github.com/g3173028019-beep/SAQG-Shared-Area-Quantum-Gravity/blob/f94852871ce3b74c6ad9f12b15a56ff0d4e07a75/papers/theory/manuscript.pdf#page=84). Identify the first step where an additional stress could change a measured coefficient. On a finite ring keep the derivative of the ground energy with respect to circumference.
 
 ## Can the shear law be distinguished?
 
-[Paper 01, §6](../papers/overview/manuscript.pdf#page=10) compares responses just above the first pair threshold. Check the incident and receiving vectors at the same measured masses. Which predictions change if the two masses become degenerate?
+[Paper 01, §6](https://github.com/g3173028019-beep/SAQG-Shared-Area-Quantum-Gravity/blob/f94852871ce3b74c6ad9f12b15a56ff0d4e07a75/papers/overview/manuscript.pdf#page=10) compares responses just above the first pair threshold. Check the incident and receiving vectors at the same measured masses. Which predictions change if the two masses become degenerate?
 
 ## Which high-energy inference survives?
 
-[Paper 02, §§32–35](../papers/theory/manuscript.pdf#page=113) follows real and virtual graviton processes. Check the contact terms in the elastic amplitude and the infrared remainder in the angular bound. A requirement for a partial wave with angular momentum four does not by itself identify a new elementary particle.
+[Paper 02, §§32–35](https://github.com/g3173028019-beep/SAQG-Shared-Area-Quantum-Gravity/blob/f94852871ce3b74c6ad9f12b15a56ff0d4e07a75/papers/theory/manuscript.pdf#page=113) follows real and virtual graviton processes. Check the contact terms in the elastic amplitude and the infrared remainder in the angular bound. A requirement for a partial wave with angular momentum four does not by itself identify a new elementary particle.
 
 ## What can be recovered?
 

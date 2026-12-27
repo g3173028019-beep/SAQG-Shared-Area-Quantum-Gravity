@@ -1,6 +1,6 @@
 # Section 9 · The reference ring and the smooth lift
 
-[Manuscript](../../../papers/theory/main.tex#L2319) · [All sections](SECTIONS.md) · [Source map](Section09Modules.tsv) · [Named checks](Section09Names.tsv) · [Replay entry](Section09.lean)
+[Manuscript](https://github.com/g3173028019-beep/SAQG-Shared-Area-Quantum-Gravity/blob/f94852871ce3b74c6ad9f12b15a56ff0d4e07a75/papers/theory/main.tex#L2319) · [All sections](SECTIONS.md) · [Source map](Section09Modules.tsv) · [Named checks](Section09Names.tsv) · [Replay entry](Section09.lean)
 
 **Status.** The local differential right inverse and the conditional finite smooth lift have machine-checked proofs. A single reference history meeting all of their physical hypotheses has yet to be exhibited in Lean. The key question is whether the curl used to choose the reference ring remains nonzero for the normal frame used to lift it.
 

@@ -10,6 +10,22 @@ The papers are theoretical working drafts. Their derivations, physical assumptio
 
 ## Edition history
 
+### [Seventh edition](https://github.com/g3173028019-beep/SAQG-Shared-Area-Quantum-Gravity/releases/tag/v2026.12.27.7) · 27 December 2026
+
+[Framework paper](../papers/overview/) · [Technical paper](../papers/theory/) · [Previous tree](https://github.com/g3173028019-beep/SAQG-Shared-Area-Quantum-Gravity/tree/f94852871ce3b74c6ad9f12b15a56ff0d4e07a75)
+
+The two papers follow a shared measurement from the first pulse to the recoil at the next. Part XI develops the closed-area response. Parts XII–XIV give the total dilation hypothesis, the charged helix, adjacent operations, regrouping and the vacuum tests. The final revision distinguishes the cofactor and tidal measurements in §65.9 and §77.6. The technical source links the radiation study back to the material and gravitational derivations in §§12–14 and 67.
+
+| Earlier text | V7 technical sections |
+|---|---|
+| V6.1 §§1–7 | 5–11 |
+| V6.1 §§8–12 | 13–17 |
+| V6.1 §§13–31 | 19–37 |
+| Radiation study §§1–11 | 43–53 |
+| V6.1 §§32–36 | 54–58 |
+
+The Lean sources retain the original section numbers. The links in the V6 guides now point to the archived corrected V6 manuscript. No Lean source was changed for V7.
+
 ### Section 9 · 22 December 2026
 
 [Results and remaining proof](../formal/v6/checks/SECTION-09.md) · [Source inventory](../formal/v6/checks/Section09Modules.tsv) · [Previous revision](https://github.com/g3173028019-beep/SAQG-Shared-Area-Quantum-Gravity/tree/6b3ede3ffbf5e8b6f8c2a96e8b262662c58c9248/formal/v6)

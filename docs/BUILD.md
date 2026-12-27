@@ -2,9 +2,9 @@
 
 # Verify and rebuild
 
-The sixth edition is the overview, technical manuscript and information study, in the stable directories `overview`, `theory` and `return`. The earlier clock and scattering papers remain at their original paths for archival use. All five folders are covered by the repository checksum tool.
+The seventh edition consists of the [15-page framework paper](../papers/overview/) and [266-page technical paper](../papers/theory/). The release ZIP contains both PDFs, standalone TeX files, a reading guide and checksums. The separate radiation, clock and scattering manuscripts remain available in the repository. All five paper folders are checked by the same tool.
 
-The 21 December update changes one line of the technical source and the corresponding expression on page 67. The corrected PDF retains 124 pages, 166 outline entries and 314 links. The 16-page framework and 34-page information papers are unchanged. The paper ZIP includes the three standalone sources and PDFs. The Lean project is available separately.
+Both papers were rebuilt with TeX Live 2025 and shell escape disabled. All 281 pages were rendered. The delivery checks cover references, bookmarks, embedded fonts and integrity. They do not reproduce the derivations.
 
 ## Check the distributed files
 
@@ -18,7 +18,7 @@ The script checks the ten manuscript files, Lean source and formal guide against
 
 ## Rebuild one paper
 
-Use a full TeX Live installation with pdfLaTeX, Latin Modern, AMS, mathtools, tabularx, etoolbox, mathrsfs, bm, geometry, microtype, booktabs, xcolor, fancyhdr, hyperref and bookmark. Choose one command below, or pass `--build all` for the full checkout, including the two archival papers.
+Use a full TeX Live installation with pdfLaTeX, NewPX, titlesec, needspace, Latin Modern, AMS, mathtools, tabularx, etoolbox, mathrsfs, bm, geometry, microtype, booktabs, xcolor, fancyhdr, hyperref and bookmark. Choose one command below, or pass `--build all` for the full checkout, including the two archival papers.
 
 ```sh
 python tools/papers.py --build overview

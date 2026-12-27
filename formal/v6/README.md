@@ -2,7 +2,7 @@
 
 **[Six joint theorems](checks/JointSix.lean) · [Statements and axiom reports](checks/JointSix.txt) · [Declaration index](checks/Verified.tsv) · [§17 erratum](../../docs/ERRATUM-17.md)**
 
-The project checks mathematical statements associated with [the technical paper](../../papers/theory/manuscript.pdf). Its reference is [45f0de4](https://github.com/g3173028019-beep/SAQG-Shared-Area-Quantum-Gravity/blob/45f0de419440aa86d08b2ddceabcf7a812ec4e9f/papers/theory/main.tex), including a counterexample to an intermediate formula on page 67. The corrected edition changes that line only.
+The project checks mathematical statements associated with [the technical paper](https://github.com/g3173028019-beep/SAQG-Shared-Area-Quantum-Gravity/blob/f94852871ce3b74c6ad9f12b15a56ff0d4e07a75/papers/theory/manuscript.pdf). Its reference is [45f0de4](https://github.com/g3173028019-beep/SAQG-Shared-Area-Quantum-Gravity/blob/45f0de419440aa86d08b2ddceabcf7a812ec4e9f/papers/theory/main.tex), including a counterexample to an intermediate formula on page 67. The corrected edition changes that line only.
 
 ## Section map and the reference ring
 
@@ -73,4 +73,3 @@ The cache command is optional and retrieves external dependencies. Choose one ve
 | [Release](Release/) | Radiation, spectral bounds, crossing and propagation |
 
 The [rebuild report](checks/BUILD.md) records the reference and checks. The results apply to individual statements. Counts of modules and declarations cannot establish how much of the physical theory is true.
-

@@ -1,13 +1,15 @@
-[SAQG](../../README.md) · [Review guide](../../docs/REVIEW.md)
+[SAQG](../../README.md) · [V7 release](https://github.com/g3173028019-beep/SAQG-Shared-Area-Quantum-Gravity/releases/tag/v2026.12.27.7) · [中文导读](../../README.zh-CN.md)
 
 # Shared-area quantum gravity
 
-*From the quantum dynamics of a junction to a four-dimensional gravitational field*
+*What a second pulse measures*
 
-Sixth edition, revised · 20 December 2026 · 16 pages · [PDF](manuscript.pdf) · [Standalone LaTeX](main.tex)
+Seventh edition · 27 December 2026 · [15-page PDF](manuscript.pdf) · [Standalone LaTeX](main.tex)
 
-## Reading guide
+A light pulse can restore the shape of a shared surface and still leave a measurable phase or recoil. The paper develops the endpoint algebra, the spatial metric and the conditions for the Einstein response. It then compares the predictions for a second pulse.
 
-Section 1 gives finite-coupling evolution at a stationary junction. Sections 2–4 relate the work of an occupied guide to the normal charge and the four-dimensional field equation. Sections 5–8 compare shear absorption, pressure, pulse focusing and an independent clock. Sections 9–10 explain why the tested nonlinear extension fails and which predictions survive.
+- [§6.2 · Two tensor polarizations](manuscript.pdf#page=9). A closed frame can follow two of the five long-wave strains without a residual static cost.
+- [§7 · The area clock](manuscript.pdf#page=10). The proposed common dilation includes recoil. Equation (24) predicts an additional shear force.
+- [§§8–10 · Second measurements and causality](manuscript.pdf#page=12). Compare the information lost on regrouping with what a physical receiver can observe.
 
-[Build instructions](../../docs/BUILD.md) · [Provenance](../../docs/PROVENANCE.md) · [Fifth edition](https://github.com/g3173028019-beep/SAQG-Shared-Area-Quantum-Gravity/releases/tag/v2026.12.16.5)
+[Technical manuscript](../theory/) · [Review guide](../../docs/REVIEW.md) · [Build](../../docs/BUILD.md) · [Sixth edition](https://github.com/g3173028019-beep/SAQG-Shared-Area-Quantum-Gravity/blob/f94852871ce3b74c6ad9f12b15a56ff0d4e07a75/papers/overview/manuscript.pdf)

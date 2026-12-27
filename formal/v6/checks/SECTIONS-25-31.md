@@ -10,13 +10,13 @@ The last column counts distinct names requested by each section's audit entry po
 
 | Section | Scope | Lean entry point | Names |
 |---|---|---|---:|
-| [25](../../../papers/theory/manuscript.pdf#page=93) | Pressure sharing and the positive kinetic budget at fixed normalization | [Pressure](../SAQGSection25.lean) | 40 |
-| [26](../../../papers/theory/manuscript.pdf#page=95) | Moving area carriers, local conservation and a conditional curvature comparison | [Carriers](../Gravity/Section26OriginalAudit.lean) | 73 |
-| [27](../../../papers/theory/manuscript.pdf#page=97) | A fixed four-core screen, conserved pulses and the tensor equations before caustics | [Screen](../Gravity/Section27OriginalJointAudit.lean) | 30 |
-| [28](../../../papers/theory/manuscript.pdf#page=99) | Pulse overlap, focusing, area and clock bounds at held gap | [Collision](../Gravity/Section28Audit.lean) | 94 |
-| [29](../../../papers/theory/manuscript.pdf#page=102) | Directional tests of the kinetic quadratic form, momentum and the warped metric | [Normal planes](../Section29Audit.lean) | 50 |
-| [30](../../../papers/theory/manuscript.pdf#page=104) | First opening, measured mass inversion, time tails and sign changes | [Spectrum](../Section30Audit.lean) · [UV signs](../Section30UVSignAudit.lean) | 235 |
-| [31](../../../papers/theory/manuscript.pdf#page=107) | Frequency bands, settled loads and reciprocal measurements on one finite system | [Readout](../Section31Audit.lean) | 116 |
+| [25](https://github.com/g3173028019-beep/SAQG-Shared-Area-Quantum-Gravity/blob/f94852871ce3b74c6ad9f12b15a56ff0d4e07a75/papers/theory/manuscript.pdf#page=93) | Pressure sharing and the positive kinetic budget at fixed normalization | [Pressure](../SAQGSection25.lean) | 40 |
+| [26](https://github.com/g3173028019-beep/SAQG-Shared-Area-Quantum-Gravity/blob/f94852871ce3b74c6ad9f12b15a56ff0d4e07a75/papers/theory/manuscript.pdf#page=95) | Moving area carriers, local conservation and a conditional curvature comparison | [Carriers](../Gravity/Section26OriginalAudit.lean) | 73 |
+| [27](https://github.com/g3173028019-beep/SAQG-Shared-Area-Quantum-Gravity/blob/f94852871ce3b74c6ad9f12b15a56ff0d4e07a75/papers/theory/manuscript.pdf#page=97) | A fixed four-core screen, conserved pulses and the tensor equations before caustics | [Screen](../Gravity/Section27OriginalJointAudit.lean) | 30 |
+| [28](https://github.com/g3173028019-beep/SAQG-Shared-Area-Quantum-Gravity/blob/f94852871ce3b74c6ad9f12b15a56ff0d4e07a75/papers/theory/manuscript.pdf#page=99) | Pulse overlap, focusing, area and clock bounds at held gap | [Collision](../Gravity/Section28Audit.lean) | 94 |
+| [29](https://github.com/g3173028019-beep/SAQG-Shared-Area-Quantum-Gravity/blob/f94852871ce3b74c6ad9f12b15a56ff0d4e07a75/papers/theory/manuscript.pdf#page=102) | Directional tests of the kinetic quadratic form, momentum and the warped metric | [Normal planes](../Section29Audit.lean) | 50 |
+| [30](https://github.com/g3173028019-beep/SAQG-Shared-Area-Quantum-Gravity/blob/f94852871ce3b74c6ad9f12b15a56ff0d4e07a75/papers/theory/manuscript.pdf#page=104) | First opening, measured mass inversion, time tails and sign changes | [Spectrum](../Section30Audit.lean) · [UV signs](../Section30UVSignAudit.lean) | 235 |
+| [31](https://github.com/g3173028019-beep/SAQG-Shared-Area-Quantum-Gravity/blob/f94852871ce3b74c6ad9f12b15a56ff0d4e07a75/papers/theory/manuscript.pdf#page=107) | Frequency bands, settled loads and reciprocal measurements on one finite system | [Readout](../Section31Audit.lean) | 116 |
 
 The eight entry points reference 638 distinct declarations. The broader log inventory includes supporting results. Of its 1,756 distinct names, 112 already appeared in the original project and 1,644 enter the merged index for the first time. SectionNames.tsv distinguishes direct audit entries from prerequisites. A declaration used by several sections appears once.
 

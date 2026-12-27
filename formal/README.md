@@ -1,5 +1,7 @@
 # Lean checks for shared-area gravity
 
+The section numbers below refer to the [sixth-edition technical manuscript](https://github.com/g3173028019-beep/SAQG-Shared-Area-Quantum-Gravity/blob/f94852871ce3b74c6ad9f12b15a56ff0d4e07a75/papers/theory/manuscript.pdf). The V7 papers reorganize those sections and add new work. No new V7 theorem verification is claimed.
+
 [Sixth-edition project](v6/) · [Six joint results](v6/checks/JointSix.txt) · [7,692 named checks](v6/checks/Verified.tsv) · [Page 67 correction](../docs/ERRATUM-17.md)
 
 The [V6 project](v6/) pins Lean 4.37.1 and its dependencies. Its README explains how to rebuild the sources and compare axiom sets. The [build report](v6/checks/BUILD.md) distinguishes compiled modules, imported prerequisites and named checks.
